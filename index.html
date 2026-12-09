@@ -80,6 +80,16 @@ h2{font-size:1.1rem;margin:16px 0 8px}
 @keyframes walkin{from{transform:translateX(-110vw)}}
 #go{opacity:0;pointer-events:none;transition:opacity .5s;margin-top:18px}
 .show{opacity:1!important;pointer-events:auto!important}
+#back{font-size:2rem;text-decoration:none;background:var(--sun);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:0 14px;line-height:1.5;color:#16384a}.vb{display:flex;flex-direction:column;align-self:flex-start}.zm{display:flex;gap:14px;justify-content:center;margin-top:10px}.zm button{font-size:1.7rem;background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:2px 22px}.ld{vector-effect:non-scaling-stroke;stroke-width:1px}
+#cd{position:fixed;inset:0;z-index:90;background:rgba(10,30,45,.7);display:flex;align-items:center;justify-content:center;padding:18px}
+#cd .c{position:relative;width:100%;max-width:380px;background:var(--card);color:var(--ink);border:4px solid var(--ink);border-radius:28px;padding:20px 18px 18px;text-align:center;animation:pop .35s cubic-bezier(.2,1.5,.4,1) both}
+#cd .fl2{font-size:6.5rem;line-height:1.1}
+#cd h2{font-size:1.8rem;margin:4px 0 10px}
+#cd .r{display:flex;align-items:center;gap:10px;text-align:left;background:var(--soft);border-radius:16px;padding:10px 12px;margin:8px 0;font-size:1.1rem;font-weight:600}
+#cd .r b{font-size:1.7rem}
+#cd .acts{display:flex;gap:12px;margin-top:12px}
+#cd .acts button{flex:1;font-size:1.8rem;background:var(--sun);color:#16384a;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:6px}
+#cd .acts .x{background:var(--coral)}
 </style>
 </head>
 <body>
@@ -104,7 +114,7 @@ h2{font-size:1.1rem;margin:16px 0 8px}
 </g></svg>
 <div class="bubble" id="say"></div>
 <svg id="dk" class="dk" viewBox="0 0 60 60" role="img" aria-label="Quaquá, o patinho amigo do Pedro"><g class="b"><ellipse cx="30" cy="39" rx="18" ry="15" fill="#6fd3a8"/><ellipse cx="30" cy="43" rx="11" ry="9" fill="#e8fff4"/><ellipse cx="22" cy="54" rx="6" ry="2.5" fill="#ff9d2e"/><ellipse cx="38" cy="54" rx="6" ry="2.5" fill="#ff9d2e"/><circle cx="30" cy="20" r="14" fill="#6fd3a8"/><path d="M30 7 Q26 0 34 3Z" fill="#6fd3a8"/><path d="M18 33 Q30 40 42 33 L42 37 Q30 44 18 37Z" fill="#e5334b"/><ellipse cx="30" cy="25" rx="8" ry="4.5" fill="#ff9d2e"/><circle cx="24" cy="17" r="2.8" fill="#16384a"/><circle cx="36" cy="17" r="2.8" fill="#16384a"/><circle cx="25" cy="16" r="1" fill="#fff"/><circle cx="37" cy="16" r="1" fill="#fff"/></g></svg>
-<button class="vbtn" id="vbtn" aria-label="Ligar ou desligar a voz do Pedro">🔇</button>
+<div class="vb"><button class="vbtn" id="vbtn" aria-label="Ligar ou desligar a voz do Pedro">🔇</button><button class="vbtn" id="mbtn" aria-label="Ligar ou desligar a música">🔕</button></div>
 </div>
 <main id="app"></main>
 <div id="intro"><div class="stars"></div><div class="fl"></div><div class="plane">✈️</div>
@@ -174,7 +184,7 @@ var app=document.getElementById("app"),say=document.getElementById("say"),pedro=
 function talk(t){say.textContent=t;if(st.voice&&window.speechSynthesis){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}}
 function hop(){var dk=document.getElementById("dk");dk.classList.remove("hop");void dk.getBoundingClientRect();dk.classList.add("hop");pedro.classList.remove("hop","hi");void pedro.getBoundingClientRect();pedro.classList.add("hop","hi");clearTimeout(hop.t);hop.t=setTimeout(function(){pedro.classList.remove("hi")},1800)}
 document.getElementById("vbtn").onclick=function(){st.voice=!st.voice;this.textContent=st.voice?"🔊":"🔇";if(st.voice)talk(say.textContent);else if(window.speechSynthesis)speechSynthesis.cancel()};
-function beep(ok){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type="triangle";var t=a.currentTime;if(ok){o.frequency.setValueAtTime(523,t);o.frequency.setValueAtTime(784,t+.12)}else{o.frequency.setValueAtTime(260,t)}g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3)}catch(e){}}
+function beep(ok){try{var a=getAC(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type="triangle";var t=a.currentTime;if(ok){o.frequency.setValueAtTime(523,t);o.frequency.setValueAtTime(784,t+.12)}else{o.frequency.setValueAtTime(260,t)}g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3)}catch(e){}}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
 function pool(){return st.cont==="all"?D:D.filter(function(d){return d[2]===st.cont})}
 function count(){return Object.keys(st.got).length}
@@ -210,7 +220,7 @@ function next(){
 }
 
 function draw(){
- var c=st.q.c,h='<div class="bar"><button class="link" id="back">‹ Início</button><span>🔥 '+st.streak+' seguidos</span></div>';
+ var c=st.q.c,h='<div class="bar"><button class="link" id="back">🏠</button><span>🔥 '+st.streak+' seguidos</span></div>';
  h+='<div class="flagbox" id="fb">'+F(c[0])+(st.mode==="cont"?'<small>'+c[1]+'</small>':'')+'</div><div class="opts" id="opts">';
  st.q.opts.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+o.label+'</button>'});
  h+='</div><div id="nx"></div>';
@@ -241,7 +251,7 @@ function answer(i,b){
 }
 
 function passport(){
- var h='<h1>Meu passaporte</h1><div class="bar"><button class="link" id="back">‹ Início</button><span>'+count()+' de '+D.length+' carimbos</span></div><div class="pass" style="margin-top:12px">';
+ var h='<h1>Meu passaporte</h1><div class="bar"><button class="link" id="back">🏠</button><span>'+count()+' de '+D.length+' carimbos</span></div><div class="pass" style="margin-top:12px">';
  D.forEach(function(d){
   if(st.got[d[0]])h+='<button class="stampc" style="font:inherit;color:inherit" data-k="'+d[0]+'">'+F(d[0])+'<span>'+d[1]+'</span></button>';
   else h+='<div class="stampc empty">❔</div>';
@@ -249,7 +259,7 @@ function passport(){
  app.innerHTML=h+'</div>';
  talk(count()?"Olha só quantos países você já conheceu!":"Seu passaporte está vazio. Bora ganhar carimbos!");
  document.getElementById("back").onclick=home;
- app.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){var d=D.filter(function(x){return x[0]===b.dataset.k})[0];hop();talk(d[1]+": a capital é "+d[3]+". "+d[4])}});
+ app.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){var d=D.filter(function(x){return x[0]===b.dataset.k})[0];hop();card(d)}});
 }
 var DM={};D.forEach(function(d){DM[d[0]]=d});
 var LL={};"BR:-52,-10;AR:-64,-34;CL:-71,-33;PE:-75,-10;CO:-73,4;UY:-56,-33;PY:-58,-23;BO:-65,-17;EC:-78,-1;VE:-66,7;US:-98,39;CA:-100,57;MX:-102,23;CU:-79,22;CR:-84,10;JM:-77,18;PA:-80,9;PT:-8,39.5;ES:-3,40;FR:2,46;IT:12,42;DE:10,51;GB:-2,54;NL:5,52;GR:22,39;SE:16,62;NO:9,61;CH:8,47;IE:-8,53;EG:30,27;ZA:25,-29;MA:-6,32;NG:8,9;KE:38,0;AO:17,-12;MZ:35,-18;ET:40,9;JP:138,36;CN:104,35;IN:79,22;KR:128,36;TH:101,15;TR:35,39;SA:45,24;ID:114,-1;AU:134,-25;NZ:173,-41;FJ:178,-18".split(";").forEach(function(s){var a=s.split(":"),b=a[1].split(",");LL[a[0]]=[+b[0],+b[1]]});
@@ -265,19 +275,19 @@ var LAND=[[-168,66,-140,70,-95,72,-80,70,-62,60,-55,50,-67,45,-76,35,-81,25,-97,
 var V={all:[0,0,360,180],S:[92,72,66,86],N:[45,12,85,76],E:[164,16,60,44],A:[158,50,80,80],Z:[205,32,125,74],O:[283,96,80,44]};
 function pts(a){var s="";for(var i=0;i<a.length;i+=2)s+=(a[i]+180)+","+(90-a[i+1])+" ";return s}
 function dir(a,b){var x=LL[b][0]-LL[a][0],y=LL[b][1]-LL[a][1];return Math.abs(y)>Math.abs(x)?(y>0?"norte":"sul"):(x>0?"leste":"oeste")}
-function mapq(){var p=pool(),c;do{c=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&st.mq&&c===st.mq.c);st.mq={c:c,w:0,done:false};drawMap();talk("Toque no mapa para achar "+c[1]+".")}
+function mapq(){var p=pool(),c;do{c=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&st.mq&&c===st.mq.c);st.mq={c:c,w:0,done:false};drawMap();talk("Toque no mapa para achar "+c[1]+". Amplie com os dedos!")}
 function drawMap(){
  var c=st.mq.c,v=V[st.cont],r=v[2]*0.03;
- var h='<div class="bar"><button class="link" id="back">‹ Início</button><span id="sk">🔥 '+st.streak+' seguidos</span></div>';
+ var h='<div class="bar"><button class="link" id="back">🏠</button><span id="sk">🔥 '+st.streak+' seguidos</span></div>';
  h+='<div class="flagbox" style="font-size:3rem;margin:10px 0;padding:8px">'+F(c[0])+' <span style="font-size:1.6rem;font-weight:700">'+c[1]+'</span></div>';
- h+='<svg id="map" viewBox="'+v.join(" ")+'" style="width:100%;height:54vh;border:3px solid var(--ink);border-radius:20px;background:var(--oc);touch-action:manipulation">';
+ h+='<svg id="map" viewBox="'+v.join(" ")+'" style="width:100%;height:52vh;border:3px solid var(--ink);border-radius:20px;background:var(--oc);touch-action:none">';
  LAND.forEach(function(a){h+='<polygon class="ld" points="'+pts(a)+'"/>'});
  pool().forEach(function(d){var l=LL[d[0]],x=l[0]+180,y=90-l[1];
-  h+='<g class="pin" data-k="'+d[0]+'"><circle cx="'+x+'" cy="'+y+'" r="'+r*1.8+'" fill="transparent"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffc93c" stroke="#16384a" stroke-width="'+r*.25+'"/><text x="'+x+'" y="'+(y-r*1.5)+'" display="none" text-anchor="middle" font-size="'+r*1.5+'" font-weight="700" fill="#16384a" stroke="#fff" stroke-width="'+r*.4+'" paint-order="stroke" font-family="Fredoka,sans-serif">'+d[1]+'</text></g>'});
- h+='</svg><div id="nx"></div>';
+  h+='<g class="pin" data-k="'+d[0]+'"><circle class="dot" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffc93c" stroke="#16384a" stroke-width="'+r*.25+'"/><text x="'+x+'" y="'+(y-r*1.5)+'" display="none" text-anchor="middle" font-size="'+r*1.5+'" font-weight="700" fill="#16384a" stroke="#fff" stroke-width="'+r*.4+'" paint-order="stroke" font-family="Fredoka,sans-serif">'+d[1]+'</text></g>'});
+ h+='</svg><div class="zm"><button id="zo" aria-label="Diminuir">➖</button><button id="zi" aria-label="Ampliar">➕</button></div><div id="nx"></div>';
  app.innerHTML=h;
  document.getElementById("back").onclick=home;
- app.querySelectorAll(".pin").forEach(function(g){g.onclick=function(){tapMap(g)}});
+ setupMap();
 }
 function tapMap(g){
  var q=st.mq;if(q.done)return;
@@ -305,8 +315,45 @@ function tapMap(g){
  function show(){if(shown)return;shown=true;ip.classList.remove("walk");ip.classList.add("wv");idk.classList.add("calm");document.getElementById("ib").classList.add("show");document.getElementById("go").classList.add("show")}
  ip.addEventListener("animationend",function(e){if(e.target===ip)show()});
  setTimeout(show,3400);
- document.getElementById("go").onclick=function(){it.classList.add("out");beep(true);setTimeout(function(){it.remove();hop()},600)};
+ document.getElementById("go").onclick=function(){it.classList.add("out");music(true);beep(true);setTimeout(function(){it.remove();hop()},600)};
 })();
+
+function getAC(){if(!window._ac)window._ac=new (window.AudioContext||window.webkitAudioContext)();if(window._ac.state==="suspended")window._ac.resume();return window._ac}
+var mus={on:false,i:0,t:null},MEL=[0,4,7,4,9,7,4,2,0,4,7,12,9,7,4,null,2,5,9,5,7,4,2,null,0,2,4,7,4,2,0,null],BASS=[0,7,9,5,0,7,5,0];
+function note(a,f,t,d,v,ty){var o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05)}
+function mstep(){try{var a=getAC(),t=a.currentTime,i=mus.i++%32,n=MEL[i];if(n!==null)note(a,523.25*Math.pow(2,n/12),t,.3,.04,"triangle");if(i%4===0)note(a,130.81*Math.pow(2,BASS[(i/4)|0]/12),t,1,.05,"sine")}catch(e){}}
+function music(on){mus.on=on;clearInterval(mus.t);document.getElementById("mbtn").textContent=on?"🎵":"🔕";if(on)mus.t=setInterval(mstep,280)}
+document.getElementById("mbtn").onclick=function(){music(!mus.on)};
+document.addEventListener("visibilitychange",function(){clearInterval(mus.t);if(!document.hidden&&mus.on)mus.t=setInterval(mstep,280)});
+function setupMap(){
+ var svg=document.getElementById("map"),base=V[st.cont],vb=base.slice(),P={},start,moved=false,pd=0;
+ function apply(){svg.setAttribute("viewBox",vb.join(" "));var r=vb[2]*.03;svg.querySelectorAll(".pin").forEach(function(g){var l=LL[g.dataset.k],y=90-l[1],d=g.querySelector(".dot"),t=g.querySelector("text");d.setAttribute("r",r);d.setAttribute("stroke-width",r*.25);t.setAttribute("font-size",r*1.5);t.setAttribute("y",y-r*1.5);t.setAttribute("stroke-width",r*.4)})}
+ function clamp(){vb[2]=Math.max(base[2]/8,Math.min(vb[2],base[2]));vb[3]=vb[2]*base[3]/base[2];vb[0]=Math.max(0,Math.min(vb[0],360-vb[2]));vb[1]=Math.max(0,Math.min(vb[1],180-vb[3]))}
+ function toS(x,y){var p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(svg.getScreenCTM().inverse())}
+ function zoom(f,cx,cy){var w=vb[2],nw=Math.max(base[2]/8,Math.min(w/f,base[2])),k=nw/w;vb[0]=cx-(cx-vb[0])*k;vb[1]=cy-(cy-vb[1])*k;vb[2]=nw;vb[3]=vb[3]*k;clamp();apply()}
+ function pick(cx,cy){var c=toS(cx,cy),r=vb[2]*.03,best=null,bd=1e9;pool().forEach(function(d){var l=LL[d[0]],dd=Math.hypot(l[0]+180-c.x,90-l[1]-c.y);if(dd<bd){bd=dd;best=d}});if(best&&bd<r*2.2)tapMap(svg.querySelector('[data-k="'+best[0]+'"]'))}
+ svg.addEventListener("pointerdown",function(e){try{svg.setPointerCapture(e.pointerId)}catch(x){}P[e.pointerId]=[e.clientX,e.clientY];var k=Object.keys(P);if(k.length===1){moved=false;start=[e.clientX,e.clientY]}else{var a=P[k[0]],b=P[k[1]];pd=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=true}});
+ svg.addEventListener("pointermove",function(e){var o=P[e.pointerId];if(!o)return;var k=Object.keys(P);P[e.pointerId]=[e.clientX,e.clientY];
+  if(k.length===1){if(Math.abs(e.clientX-start[0])+Math.abs(e.clientY-start[1])>10)moved=true;if(moved){var m=svg.getScreenCTM();vb[0]-=(e.clientX-o[0])/m.a;vb[1]-=(e.clientY-o[1])/m.d;clamp();apply()}}
+  else if(k.length===2){var a=P[k[0]],b=P[k[1]],nd=Math.hypot(a[0]-b[0],a[1]-b[1]),c=toS((a[0]+b[0])/2,(a[1]+b[1])/2);if(pd>0)zoom(nd/pd,c.x,c.y);pd=nd}});
+ function up(e,tap){var had=P[e.pointerId];delete P[e.pointerId];if(tap&&had&&!moved&&Object.keys(P).length===0)pick(e.clientX,e.clientY)}
+ svg.addEventListener("pointerup",function(e){up(e,true)});svg.addEventListener("pointercancel",function(e){up(e,false)});
+ svg.addEventListener("wheel",function(e){e.preventDefault();var c=toS(e.clientX,e.clientY);zoom(e.deltaY<0?1.25:.8,c.x,c.y)},{passive:false});
+ document.getElementById("zi").onclick=function(){zoom(1.6,vb[0]+vb[2]/2,vb[1]+vb[3]/2)};
+ document.getElementById("zo").onclick=function(){zoom(.625,vb[0]+vb[2]/2,vb[1]+vb[3]/2)};
+}
+
+function card(d){
+ var old=document.getElementById("cd");if(old)old.remove();
+ var txt=d[1]+". A capital é "+d[3]+". Fica "+(d[2]==="E"||d[2]==="A"||d[2]==="O"?"na ":"na ")+C[d[2]]+". "+d[4];
+ var el=document.createElement("div");el.id="cd";
+ el.innerHTML='<div class="c"><div class="fl2">'+F(d[0])+'</div><h2>'+d[1]+'</h2><div class="r"><b>🏛️</b><span>Capital: '+d[3]+'</span></div><div class="r"><b>🌎</b><span>'+C[d[2]]+'</span></div><div class="r"><b>⭐</b><span>'+d[4]+'</span></div><div class="acts"><button class="s" aria-label="Ouvir">🔊</button><button class="x" aria-label="Fechar">✖️</button></div></div>';
+ document.body.appendChild(el);
+ function close(){if(window.speechSynthesis)speechSynthesis.cancel();el.remove()}
+ el.onclick=function(e){if(e.target===el)close()};
+ el.querySelector(".x").onclick=close;
+ el.querySelector(".s").onclick=function(){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang="pt-BR";u.rate=.95;speechSynthesis.speak(u)}catch(e){}};
+}
 
 home();
 </script>
