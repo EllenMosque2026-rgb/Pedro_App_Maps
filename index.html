@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pedro e o Mundo</title>
+<meta name="claude:search" content="Jogo infantil em português para aprender bandeiras e continentes dos países. Um menino explorador chamado Pedro guia a criança, dá dicas gentis e a cada acerto o país vira um carimbo no passaporte. Parecido com quiz de bandeiras e álbum de figurinhas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3d1;--ink:#16384a;--card:#ffffff;--sun:#ffc93c;--coral:#ff6b57;--mint:#5fcfae;--soft:#e9dfc0;--oc:#a6dff2;--land:#f4dc9b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2a38;--ink:#fff3d6;--card:#1a4157;--soft:#2a5970;--oc:#1b5573;--land:#4f7a58}}
+:root[data-theme="dark"]{--bg:#0f2a38;--ink:#fff3d6;--card:#1a4157;--soft:#2a5970;--oc:#1b5573;--land:#4f7a58}
+*{box-sizing:inherit}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif}
+body{max-width:560px;margin:0 auto;padding:12px 14px 28px;min-height:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:flex-end;gap:8px}
+#pedro{width:70px;flex:none}.dk{width:44px;flex:none;align-self:flex-end}.dk.hop{animation:hop .5s}.dk .b,#idk.calm .b{transform-box:fill-box;transform-origin:50% 100%;animation:bob 2.4s ease-in-out infinite}#idk{position:absolute;bottom:4px;left:calc(50% + 50px);width:62px;animation:duckin 3s ease-out both}#idk .b{transform-box:fill-box;transform-origin:50% 100%;animation:wob .35s infinite alternate}#idk.calm .b{animation:bob 2.4s ease-in-out infinite}@keyframes duckin{from{transform:translateX(110vw)}}@keyframes wob{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+#pedro.hop{animation:hop .5s}
+@keyframes hop{30%{transform:translateY(-14px) rotate(-5deg)}60%{transform:translateY(0) rotate(4deg)}}
+.bubble{position:relative;flex:1;background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:10px 14px;font-size:1.05rem;line-height:1.3;min-height:64px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:18px;border:8px solid transparent;border-right:12px solid var(--ink);border-left:0}
+.vbtn{background:none;border:0;font-size:1.5rem;padding:4px;align-self:flex-start}
+h1{font-size:1.9rem;margin:18px 0 4px;text-align:center}
+h2{font-size:1.1rem;margin:16px 0 8px}
+.btn{display:block;width:100%;background:var(--sun);color:#16384a;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:14px;font-size:1.35rem;font-weight:700;margin:12px 0;text-align:center}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.mint{background:var(--mint)}.btn.coral{background:var(--coral);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:3px solid var(--ink);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.95rem}
+.chip.on{background:var(--ink);color:var(--bg)}
+.flagbox{background:var(--card);border:3px solid var(--ink);border-radius:24px;text-align:center;padding:14px 8px;margin:16px 0;font-size:6.5rem;line-height:1.1}
+.flagbox small{display:block;font-size:1.7rem;font-weight:700}
+.flagbox.stamp{animation:stamp .5s;border-color:var(--mint);box-shadow:0 0 0 5px var(--mint)}
+@keyframes stamp{0%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:14px 6px;font-size:1.15rem;font-weight:600;min-height:64px}
+.opt.no{opacity:.4;text-decoration:line-through;box-shadow:none}
+.opt.ok{background:var(--mint);color:#16384a}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-top:12px}
+.link{background:none;border:0;font-weight:700;font-size:1rem;text-decoration:underline;padding:6px}
+.pass{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stampc{background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:8px 2px;text-align:center;font-size:2.3rem;line-height:1.1}
+.stampc span{display:block;font-size:.72rem;font-weight:600;line-height:1.1;margin-top:2px}
+.stampc.empty{border-style:dashed;opacity:.55;font-size:1.8rem;padding:14px 2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.pd .body{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-2px) scaleY(1.015)}}
+.pd .eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.pd .arm,.pd .leg{transform-box:fill-box}
+.pd .arm{transform-origin:50% 8%}.pd .leg{transform-origin:50% 0}
+.pd.hi .arm,.wv .arm{animation:wave .45s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-135deg)}to{transform:rotate(-165deg)}}
+.walk .l1{animation:step .4s ease-in-out infinite alternate}
+.walk .l2{animation:step .4s ease-in-out infinite alternate-reverse}
+@keyframes step{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.ld{fill:var(--land);stroke:var(--ink);stroke-width:.4px}
+.pin{cursor:pointer}.pulse{animation:pls .7s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes pls{to{transform:scale(1.7)}}
+#intro{position:fixed;inset:0;z-index:99;background:linear-gradient(#0b2230,#1f5f7d 55%,#ffb84a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 30px) 18px calc(env(safe-area-inset-bottom,0px) + 22px);overflow:hidden;transition:opacity .6s}
+#intro.out{opacity:0;pointer-events:none}
+#intro>*{position:relative;z-index:2}
+#intro .stars,#intro .fl,#intro .plane{position:absolute;z-index:1}
+#intro .stars{inset:0 0 45% 0;background:radial-gradient(#fff 1px,transparent 1.6px) 0 0/48px 57px;opacity:.5;animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.15}}
+#intro .fl{inset:0;overflow:hidden;pointer-events:none}
+.fl span{position:absolute;bottom:-60px;font-size:2rem;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+.plane{top:30%;left:-15%;font-size:2.2rem;animation:fly 9s linear infinite}
+@keyframes fly{to{left:110%}}
+#intro h1{font-size:3.3rem;line-height:1;margin:0;text-shadow:0 4px 0 #0b2230;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+.bot{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center}
+.ibub{background:#fff;color:#16384a;border-radius:20px;padding:10px 16px;font-weight:600;text-align:center;opacity:0;transition:opacity .5s}
+.stage{position:relative;width:100%;height:180px;display:flex;justify-content:center;align-items:flex-end}
+.hill{position:absolute;left:-30%;right:-30%;bottom:-30px;height:80px;background:#4cae6f;border-radius:50% 50% 0 0}
+#ip{position:relative;width:110px;animation:walkin 2.8s ease-out both}
+@keyframes walkin{from{transform:translateX(-110vw)}}
+#go{opacity:0;pointer-events:none;transition:opacity .5s;margin-top:18px}
+.show{opacity:1!important;pointer-events:auto!important}
+</style>
+</head>
+<body>
+<div class="top">
+<svg id="pedro" class="pd" viewBox="0 0 100 150" role="img" aria-label="Pedro, o menino explorador">
+<g class="body">
+<g class="leg l1"><rect x="35" y="100" width="13" height="28" rx="5" fill="#f5cfaa"/><rect x="35" y="117" width="13" height="10" fill="#fff"/><rect x="30" y="125" width="21" height="14" rx="6" fill="#fff" stroke="#16384a" stroke-width="1.5"/><rect x="30" y="134" width="21" height="5" rx="2.5" fill="#ff6b57"/></g>
+<g class="leg l2"><rect x="52" y="100" width="13" height="28" rx="5" fill="#f5cfaa"/><rect x="52" y="117" width="13" height="10" fill="#fff"/><rect x="49" y="125" width="21" height="14" rx="6" fill="#fff" stroke="#16384a" stroke-width="1.5"/><rect x="49" y="134" width="21" height="5" rx="2.5" fill="#ff6b57"/></g>
+<rect x="31" y="62" width="38" height="32" rx="10" fill="#3aa0ff"/>
+<path d="M50 69 l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z" fill="#ffd23f"/>
+<rect x="31" y="88" width="38" height="18" rx="6" fill="#ff6b57"/>
+<rect x="20" y="64" width="12" height="28" rx="6" fill="#3aa0ff"/><circle cx="26" cy="94" r="5.5" fill="#f5cfaa"/>
+<g class="arm"><rect x="68" y="64" width="12" height="28" rx="6" fill="#3aa0ff"/><circle cx="74" cy="94" r="5.5" fill="#f5cfaa"/></g>
+<circle cx="27" cy="40" r="5" fill="#f5cfaa"/><circle cx="73" cy="40" r="5" fill="#f5cfaa"/>
+<circle cx="50" cy="38" r="24" fill="#f5cfaa"/>
+<path d="M25 36 Q22 10 46 9 Q66 4 75 24 Q77 32 75 36 Q68 24 54 24 Q40 22 33 29 Q28 31 25 36Z" fill="#ffd23f"/>
+<path d="M44 11 Q47 0 57 6 Q52 9 51 13Z" fill="#ffd23f"/>
+<circle cx="35" cy="48" r="3.5" fill="#ff9d9d" opacity=".6"/><circle cx="65" cy="48" r="3.5" fill="#ff9d9d" opacity=".6"/>
+<ellipse class="eye" cx="42" cy="40" rx="3" ry="3.8" fill="#16384a"/><ellipse class="eye" cx="58" cy="40" rx="3" ry="3.8" fill="#16384a"/>
+<circle cx="43" cy="38.6" r="1.1" fill="#fff"/><circle cx="59" cy="38.6" r="1.1" fill="#fff"/>
+<path d="M43 48 Q50 55 57 48" stroke="#16384a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></svg>
+<div class="bubble" id="say"></div>
+<svg id="dk" class="dk" viewBox="0 0 60 60" role="img" aria-label="Quaquá, o patinho amigo do Pedro"><g class="b"><ellipse cx="30" cy="39" rx="18" ry="15" fill="#6fd3a8"/><ellipse cx="30" cy="43" rx="11" ry="9" fill="#e8fff4"/><ellipse cx="22" cy="54" rx="6" ry="2.5" fill="#ff9d2e"/><ellipse cx="38" cy="54" rx="6" ry="2.5" fill="#ff9d2e"/><circle cx="30" cy="20" r="14" fill="#6fd3a8"/><path d="M30 7 Q26 0 34 3Z" fill="#6fd3a8"/><path d="M18 33 Q30 40 42 33 L42 37 Q30 44 18 37Z" fill="#e5334b"/><ellipse cx="30" cy="25" rx="8" ry="4.5" fill="#ff9d2e"/><circle cx="24" cy="17" r="2.8" fill="#16384a"/><circle cx="36" cy="17" r="2.8" fill="#16384a"/><circle cx="25" cy="16" r="1" fill="#fff"/><circle cx="37" cy="16" r="1" fill="#fff"/></g></svg>
+<button class="vbtn" id="vbtn" aria-label="Ligar ou desligar a voz do Pedro">🔇</button>
+</div>
+<main id="app"></main>
+<div id="intro"><div class="stars"></div><div class="fl"></div><div class="plane">✈️</div>
+<h1>Pedro<br>e o Mundo</h1>
+<div class="bot"><div class="ibub" id="ib">Oi! Eu sou o Pedro e este é o meu amigo Quaquá. Vamos explorar o mundo?</div>
+<div class="stage"><div class="hill"></div><div id="ip"></div><div id="idk"></div></div>
+<button class="btn" id="go">Começar a aventura!</button></div></div>
+
+
+<script>
+var C={S:"América do Sul",N:"América do Norte e Central",E:"Europa",A:"África",Z:"Ásia",O:"Oceania"};
+var D=[
+["BR","Brasil","S","Brasília","Aqui fica a Amazônia, a maior floresta tropical do mundo!"],
+["AR","Argentina","S","Buenos Aires","Lá fica o Aconcágua, a montanha mais alta das Américas."],
+["CL","Chile","S","Santiago","O Chile é bem comprido e estreitinho."],
+["PE","Peru","S","Lima","No Peru fica a cidade antiga de Machu Picchu."],
+["CO","Colômbia","S","Bogotá","A Colômbia é famosa pelo café e pelas flores."],
+["UY","Uruguai","S","Montevidéu","É um dos menores países da América do Sul."],
+["PY","Paraguai","S","Assunção","Lá se falam duas línguas: espanhol e guarani."],
+["BO","Bolívia","S","Sucre","Tem o maior deserto de sal do mundo!"],
+["EC","Equador","S","Quito","O nome do país quer dizer linha do equador."],
+["VE","Venezuela","S","Caracas","Lá fica o Salto Ângel, uma cachoeira gigante."],
+["US","Estados Unidos","N","Washington","Os Estados Unidos têm 50 estados."],
+["CA","Canadá","N","Ottawa","Na bandeira do Canadá tem uma folha de bordo."],
+["MX","México","N","Cidade do México","No México viveram os maias e os astecas."],
+["CU","Cuba","N","Havana","Cuba é uma ilha grande no mar do Caribe."],
+["CR","Costa Rica","N","San José","Na Costa Rica vivem muitas preguiças."],
+["JM","Jamaica","N","Kingston","Na Jamaica nasceu o reggae."],
+["PA","Panamá","N","Cidade do Panamá","O Canal do Panamá liga dois oceanos."],
+["PT","Portugal","E","Lisboa","Em Portugal se fala português, como no Brasil!"],
+["ES","Espanha","E","Madri","Na Espanha se come uma comida chamada paella."],
+["FR","França","E","Paris","Em Paris fica a Torre Eiffel."],
+["IT","Itália","E","Roma","A Itália tem formato de bota."],
+["DE","Alemanha","E","Berlim","A Alemanha tem castelos de contos de fadas."],
+["GB","Reino Unido","E","Londres","Em Londres fica o relógio Big Ben."],
+["NL","Países Baixos","E","Amsterdã","Lá tem moinhos de vento e muitas tulipas."],
+["GR","Grécia","E","Atenas","Foi na Grécia que começaram os Jogos Olímpicos."],
+["SE","Suécia","E","Estocolmo","A Suécia tem florestas e milhares de lagos."],
+["NO","Noruega","E","Oslo","Na Noruega se vê a aurora boreal colorida no céu."],
+["CH","Suíça","E","Berna","A Suíça tem os Alpes e chocolate delicioso."],
+["IE","Irlanda","E","Dublin","A Irlanda é chamada de ilha verde."],
+["EG","Egito","A","Cairo","No Egito ficam as pirâmides de Gizé."],
+["ZA","África do Sul","A","Pretória","Lá tem safáris com leões e elefantes."],
+["MA","Marrocos","A","Rabat","O Marrocos tem camelos e parte do deserto do Saara."],
+["NG","Nigéria","A","Abuja","É o país com mais gente na África."],
+["KE","Quênia","A","Nairóbi","No Quênia milhões de gnus fazem uma grande viagem."],
+["AO","Angola","A","Luanda","Em Angola também se fala português!"],
+["MZ","Moçambique","A","Maputo","Em Moçambique se fala português e tem praias lindas."],
+["ET","Etiópia","A","Adis Abeba","O café nasceu na Etiópia."],
+["JP","Japão","Z","Tóquio","No Japão tem trem-bala e o monte Fuji."],
+["CN","China","Z","Pequim","Na China fica a Grande Muralha e vivem os pandas."],
+["IN","Índia","Z","Nova Délhi","Na Índia fica o palácio Taj Mahal."],
+["KR","Coreia do Sul","Z","Seul","Na Coreia do Sul nasceu o K-pop."],
+["TH","Tailândia","Z","Bangcoc","A Tailândia tem templos dourados e elefantes."],
+["TR","Turquia","Z","Ancara","A Turquia fica metade na Europa e metade na Ásia."],
+["SA","Arábia Saudita","Z","Riade","Lá tem desertos enormes e camelos."],
+["ID","Indonésia","Z","Jacarta","A Indonésia tem mais de 17 mil ilhas!"],
+["AU","Austrália","O","Camberra","Na Austrália vivem os cangurus e os coalas."],
+["NZ","Nova Zelândia","O","Wellington","Lá tem mais ovelhas do que gente."],
+["FJ","Fiji","O","Suva","Fiji é um grupo de ilhas paradisíacas."]
+];
+var F=function(c){return String.fromCodePoint.apply(null,c.split("").map(function(x){return 127397+x.charCodeAt(0)}))};
+var st={cont:"all",mode:"flag",q:null,streak:0,wrong:0,done:false,voice:false,got:{}};
+try{var s=localStorage.getItem("pedro-got");if(s)st.got=JSON.parse(s)||{}}catch(e){}
+function save(){try{localStorage.setItem("pedro-got",JSON.stringify(st.got))}catch(e){}}
+var app=document.getElementById("app"),say=document.getElementById("say"),pedro=document.getElementById("pedro");
+function talk(t){say.textContent=t;if(st.voice&&window.speechSynthesis){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}}
+function hop(){var dk=document.getElementById("dk");dk.classList.remove("hop");void dk.getBoundingClientRect();dk.classList.add("hop");pedro.classList.remove("hop","hi");void pedro.getBoundingClientRect();pedro.classList.add("hop","hi");clearTimeout(hop.t);hop.t=setTimeout(function(){pedro.classList.remove("hi")},1800)}
+document.getElementById("vbtn").onclick=function(){st.voice=!st.voice;this.textContent=st.voice?"🔊":"🔇";if(st.voice)talk(say.textContent);else if(window.speechSynthesis)speechSynthesis.cancel()};
+function beep(ok){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type="triangle";var t=a.currentTime;if(ok){o.frequency.setValueAtTime(523,t);o.frequency.setValueAtTime(784,t+.12)}else{o.frequency.setValueAtTime(260,t)}g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function pool(){return st.cont==="all"?D:D.filter(function(d){return d[2]===st.cont})}
+function count(){return Object.keys(st.got).length}
+
+function home(){
+ var ch='<button class="chip'+(st.cont==="all"?" on":"")+'" data-c="all">🌍 Mundo todo</button>';
+ for(var k in C)ch+='<button class="chip'+(st.cont===k?" on":"")+'" data-c="'+k+'">'+C[k]+'</button>';
+ app.innerHTML='<h1>Pedro e o Mundo</h1><h2>Onde vamos explorar?</h2><div class="chips">'+ch+'</div>'+
+ '<button class="btn" id="g1">🚩 Qual é a bandeira?</button>'+
+ '<button class="btn mint" id="g2">🧭 Em que continente fica?</button>'+
+ '<button class="btn" style="background:#8fb8ff" id="g3">🗺️ Explorar o mapa</button>'+
+ '<button class="btn coral" id="pp">🛂 Meu passaporte ('+count()+' de '+D.length+')</button>';
+ talk("Oi! Eu sou o Pedro, e este é o Quaquá. Vamos descobrir o mundo juntos?");
+ app.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){st.cont=b.dataset.c;home()}});
+ document.getElementById("g1").onclick=function(){st.mode="flag";st.streak=0;next()};
+ document.getElementById("g2").onclick=function(){st.mode="cont";st.streak=0;next()};
+ document.getElementById("pp").onclick=passport;
+ document.getElementById("g3").onclick=function(){st.streak=0;mapq()};
+}
+
+function next(){
+ var p=pool(),c;
+ do{c=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&st.q&&c===st.q.c);
+ var opts;
+ if(st.mode==="flag"){
+  var others=shuffle((p.length>=4?p:D).filter(function(d){return d!==c})).slice(0,3);
+  opts=shuffle(others.concat([c])).map(function(d){return{label:d[1],ok:d===c,hint:d}});
+ }else{
+  opts=Object.keys(C).map(function(k){return{label:C[k],ok:k===c[2]}});
+ }
+ st.q={c:c,opts:opts};st.wrong=0;st.done=false;draw();
+ talk(st.mode==="flag"?"De que país é esta bandeira?":"Em que continente fica "+c[1]+"?");
+}
+
+function draw(){
+ var c=st.q.c,h='<div class="bar"><button class="link" id="back">‹ Início</button><span>🔥 '+st.streak+' seguidos</span></div>';
+ h+='<div class="flagbox" id="fb">'+F(c[0])+(st.mode==="cont"?'<small>'+c[1]+'</small>':'')+'</div><div class="opts" id="opts">';
+ st.q.opts.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+o.label+'</button>'});
+ h+='</div><div id="nx"></div>';
+ app.innerHTML=h;
+ document.getElementById("back").onclick=home;
+ app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){answer(+b.dataset.i,b)}});
+}
+
+function answer(i,b){
+ if(st.done)return;
+ var o=st.q.opts[i],c=st.q.c;
+ if(o.ok){
+  st.done=true;st.streak++;st.got[c[0]]=1;save();beep(true);hop();
+  b.classList.add("ok");document.getElementById("fb").classList.add("stamp");
+  app.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+  var fl=st.mode==="cont"?"":" É "+c[1]+"!";
+  talk("Muito bem!"+fl+" "+c[4]+" Carimbo no passaporte!");
+  document.getElementById("nx").innerHTML='<button class="btn" id="nb">Próximo país ➜</button>';
+  document.getElementById("nb").onclick=next;
+ }else{
+  st.wrong++;st.streak=0;beep(false);b.classList.add("no");b.disabled=true;
+  var t;
+  if(st.mode==="flag")t=st.wrong===1?"Quase! Dica: o nome começa com a letra "+c[1][0]+".":"Tente de novo! Esse país fica em: "+C[c[2]]+".";
+  else t="Quase! A capital é "+c[3]+". Tente de novo!";
+  talk(t);
+  var sb=app.querySelector(".bar span");if(sb)sb.textContent="🔥 0 seguidos";
+ }
+}
+
+function passport(){
+ var h='<h1>Meu passaporte</h1><div class="bar"><button class="link" id="back">‹ Início</button><span>'+count()+' de '+D.length+' carimbos</span></div><div class="pass" style="margin-top:12px">';
+ D.forEach(function(d){
+  if(st.got[d[0]])h+='<button class="stampc" style="font:inherit;color:inherit" data-k="'+d[0]+'">'+F(d[0])+'<span>'+d[1]+'</span></button>';
+  else h+='<div class="stampc empty">❔</div>';
+ });
+ app.innerHTML=h+'</div>';
+ talk(count()?"Olha só quantos países você já conheceu!":"Seu passaporte está vazio. Bora ganhar carimbos!");
+ document.getElementById("back").onclick=home;
+ app.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){var d=D.filter(function(x){return x[0]===b.dataset.k})[0];hop();talk(d[1]+": a capital é "+d[3]+". "+d[4])}});
+}
+var DM={};D.forEach(function(d){DM[d[0]]=d});
+var LL={};"BR:-52,-10;AR:-64,-34;CL:-71,-33;PE:-75,-10;CO:-73,4;UY:-56,-33;PY:-58,-23;BO:-65,-17;EC:-78,-1;VE:-66,7;US:-98,39;CA:-100,57;MX:-102,23;CU:-79,22;CR:-84,10;JM:-77,18;PA:-80,9;PT:-8,39.5;ES:-3,40;FR:2,46;IT:12,42;DE:10,51;GB:-2,54;NL:5,52;GR:22,39;SE:16,62;NO:9,61;CH:8,47;IE:-8,53;EG:30,27;ZA:25,-29;MA:-6,32;NG:8,9;KE:38,0;AO:17,-12;MZ:35,-18;ET:40,9;JP:138,36;CN:104,35;IN:79,22;KR:128,36;TH:101,15;TR:35,39;SA:45,24;ID:114,-1;AU:134,-25;NZ:173,-41;FJ:178,-18".split(";").forEach(function(s){var a=s.split(":"),b=a[1].split(",");LL[a[0]]=[+b[0],+b[1]]});
+var LAND=[[-168,66,-140,70,-95,72,-80,70,-62,60,-55,50,-67,45,-76,35,-81,25,-97,26,-97,20,-87,21,-83,10,-78,8,-90,14,-105,20,-115,30,-124,40,-125,49,-140,60],
+[-78,8,-60,10,-50,0,-35,-6,-40,-22,-48,-27,-58,-38,-65,-42,-68,-52,-74,-50,-72,-30,-70,-18,-81,-5],
+[-10,36,-9,43,-2,48,5,52,8,57,5,62,15,70,30,71,40,66,40,47,28,41,24,36,15,38,10,44,3,43],
+[-10,52,-6,58,2,58,2,51,-5,50],
+[-17,21,-10,35,10,37,32,31,35,28,43,12,51,12,40,-5,40,-16,33,-27,20,-35,12,-18,9,-1,8,5,-8,4,-17,14],
+[28,41,40,47,40,66,70,73,110,77,170,70,180,65,142,52,140,36,122,30,120,22,108,10,100,2,98,16,90,22,80,8,72,20,58,24,52,28,45,13,35,28,36,36],
+[114,-22,122,-17,136,-12,142,-11,153,-26,150,-37,140,-38,130,-32,115,-34],
+[172,-35,178,-38,174,-41,167,-46,172,-40],
+[95,5,105,-6,120,-9,140,-8,150,-6,135,-2,120,2,110,2]];
+var V={all:[0,0,360,180],S:[92,72,66,86],N:[45,12,85,76],E:[164,16,60,44],A:[158,50,80,80],Z:[205,32,125,74],O:[283,96,80,44]};
+function pts(a){var s="";for(var i=0;i<a.length;i+=2)s+=(a[i]+180)+","+(90-a[i+1])+" ";return s}
+function dir(a,b){var x=LL[b][0]-LL[a][0],y=LL[b][1]-LL[a][1];return Math.abs(y)>Math.abs(x)?(y>0?"norte":"sul"):(x>0?"leste":"oeste")}
+function mapq(){var p=pool(),c;do{c=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&st.mq&&c===st.mq.c);st.mq={c:c,w:0,done:false};drawMap();talk("Toque no mapa para achar "+c[1]+".")}
+function drawMap(){
+ var c=st.mq.c,v=V[st.cont],r=v[2]*0.03;
+ var h='<div class="bar"><button class="link" id="back">‹ Início</button><span id="sk">🔥 '+st.streak+' seguidos</span></div>';
+ h+='<div class="flagbox" style="font-size:3rem;margin:10px 0;padding:8px">'+F(c[0])+' <span style="font-size:1.6rem;font-weight:700">'+c[1]+'</span></div>';
+ h+='<svg id="map" viewBox="'+v.join(" ")+'" style="width:100%;height:54vh;border:3px solid var(--ink);border-radius:20px;background:var(--oc);touch-action:manipulation">';
+ LAND.forEach(function(a){h+='<polygon class="ld" points="'+pts(a)+'"/>'});
+ pool().forEach(function(d){var l=LL[d[0]],x=l[0]+180,y=90-l[1];
+  h+='<g class="pin" data-k="'+d[0]+'"><circle cx="'+x+'" cy="'+y+'" r="'+r*1.8+'" fill="transparent"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffc93c" stroke="#16384a" stroke-width="'+r*.25+'"/><text x="'+x+'" y="'+(y-r*1.5)+'" display="none" text-anchor="middle" font-size="'+r*1.5+'" font-weight="700" fill="#16384a" stroke="#fff" stroke-width="'+r*.4+'" paint-order="stroke" font-family="Fredoka,sans-serif">'+d[1]+'</text></g>'});
+ h+='</svg><div id="nx"></div>';
+ app.innerHTML=h;
+ document.getElementById("back").onclick=home;
+ app.querySelectorAll(".pin").forEach(function(g){g.onclick=function(){tapMap(g)}});
+}
+function tapMap(g){
+ var q=st.mq;if(q.done)return;
+ var c=q.c,t=DM[g.dataset.k],dot=g.querySelector(".dot");
+ g.querySelector("text").setAttribute("display","block");
+ if(t===c){
+  q.done=true;st.streak++;st.got[c[0]]=1;save();beep(true);hop();
+  dot.setAttribute("fill","#5fcfae");
+  talk("Isso! Aqui fica "+c[1]+"! "+c[4]+" Carimbo no passaporte!");
+  document.getElementById("nx").innerHTML='<button class="btn" id="nb">Próximo país ➜</button>';
+  document.getElementById("nb").onclick=mapq;
+ }else{
+  q.w++;st.streak=0;beep(false);dot.setAttribute("fill","#ff6b57");
+  document.getElementById("sk").textContent="🔥 0 seguidos";
+  talk("Esse é "+t[1]+". Procure mais para o "+dir(t[0],c[0])+"!");
+  if(q.w>=2){var d2=app.querySelector('[data-k="'+c[0]+'"] .dot');if(d2)d2.setAttribute("class","dot pulse")}
+ }
+}
+(function(){
+ var it=document.getElementById("intro"),ip=document.getElementById("ip"),fl=document.querySelector(".fl"),shown=false;
+ var idk=document.getElementById("idk");idk.innerHTML=document.getElementById("dk").outerHTML.replace('id="dk"','');
+ ip.innerHTML=document.getElementById("pedro").outerHTML.replace('id="pedro"','');
+ for(var i=0;i<14;i++){var s=document.createElement("span");s.textContent=F(D[Math.floor(Math.random()*D.length)][0]);s.style.left=(Math.random()*90)+"%";s.style.animationDuration=(7+Math.random()*7)+"s";s.style.animationDelay=(-Math.random()*10)+"s";fl.appendChild(s)}
+ ip.classList.add("walk");
+ function show(){if(shown)return;shown=true;ip.classList.remove("walk");ip.classList.add("wv");idk.classList.add("calm");document.getElementById("ib").classList.add("show");document.getElementById("go").classList.add("show")}
+ ip.addEventListener("animationend",function(e){if(e.target===ip)show()});
+ setTimeout(show,3400);
+ document.getElementById("go").onclick=function(){it.classList.add("out");beep(true);setTimeout(function(){it.remove();hop()},600)};
+})();
+
+home();
+</script>
+</body>
+</html>
