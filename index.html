@@ -400,7 +400,7 @@ function note(a,f,t,d,v,ty){var o=a.createOscillator(),g=a.createGain();o.type=t
 function mstep(){try{var a=getAC(),t=a.currentTime,i=mus.i++%32,n=MEL[i];if(n!==null)note(a,523.25*Math.pow(2,n/12),t,.3,.04,"triangle");if(i%4===0)note(a,130.81*Math.pow(2,BASS[(i/4)|0]/12),t,1,.05,"sine")}catch(e){}}
 function music(on){mus.on=on;clearInterval(mus.t);document.getElementById("mbtn").textContent=on?"🎵":"🔕";if(on)mus.t=setInterval(mstep,280)}
 document.getElementById("mbtn").onclick=function(){music(!mus.on)};
-document.addEventListener("visibilitychange",function(){clearInterval(MU.t);MU.t=0;if(!document.hidden&&mus.on)startSched()});
+document.addEventListener("visibilitychange",function(){clearInterval(MU.t);MU.t=0;["intro","play"].forEach(function(k){if(MF[k])MF[k].pause()});if(!document.hidden&&mus.on)startTrack()});
 function setupMap(){
  var svg=document.getElementById("map"),base=V[st.cont],vb=base.slice(),P={},start,moved=false,pd=0;
  function apply(){svg.setAttribute("viewBox",vb.join(" "));var r=vb[2]*.03;svg.querySelectorAll(".pin").forEach(function(g){var l=LL[g.dataset.k],y=90-l[1],d=g.querySelector(".dot"),t=g.querySelector("text");d.setAttribute("r",r);d.setAttribute("stroke-width",r*.25);t.setAttribute("font-size",r*1.5);t.setAttribute("y",y-r*1.5);t.setAttribute("stroke-width",r*.4)})}
@@ -884,7 +884,13 @@ function sched(){try{var a=getAC();if(a.state==="suspended")a.resume();while(MU.
 function startSched(){try{clearInterval(MU.t);var a=getAC();MU.next=Math.max(MU.next,a.currentTime+.05);MU.t=setInterval(sched,90)}catch(e){}}
 function setTrack(k){MU.track=k;MU.step=0;try{MU.next=getAC().currentTime+.1}catch(e){}}
 function music(on){mus.on=on;clearInterval(MU.t);MU.t=0;document.getElementById("mbtn").textContent=on?"🎵":"🔕";if(on)startSched()}
-["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(){try{var a=getAC();if(a.state==="suspended")a.resume()}catch(e){}},{passive:true})});
+["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(){try{var a=getAC();if(a.state==="suspended")a.resume()}catch(e){}try{var f=MF[MU.track];if(mus.on&&f&&f.paused){var pr=f.play();if(pr&&pr.catch)pr.catch(function(){})}}catch(e){}},{passive:true})});
+var MF={intro:null,play:null};
+function loadFile(k){var ex=["mp3","m4a","mp4"],i=0;(function nx(){if(i>=ex.length)return;try{var a=new Audio();a.loop=true;a.volume=.7;a.preload="auto";a.addEventListener("canplaythrough",function(){if(!MF[k]){MF[k]=a;if(mus.on&&MU.track===k)startTrack()}},{once:true});a.addEventListener("error",function(){i++;nx()},{once:true});a.src=({intro:"abertura",play:"jogo"})[k]+"."+ex[i]}catch(e){}})()}
+function startTrack(){["intro","play"].forEach(function(k){if(k!==MU.track&&MF[k])MF[k].pause()});var f=MF[MU.track];if(f){clearInterval(MU.t);MU.t=0;try{var pr=f.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}else startSched()}
+function setTrack(k){MU.track=k;MU.step=0;try{MU.next=getAC().currentTime+.1}catch(e){}if(mus.on)startTrack()}
+function music(on){mus.on=on;clearInterval(MU.t);MU.t=0;["intro","play"].forEach(function(k){if(MF[k])MF[k].pause()});document.getElementById("mbtn").textContent=on?"🎵":"🔕";if(on)startTrack()}
+loadFile("intro");loadFile("play");
 setTrack("intro");music(true);
 
 home();
