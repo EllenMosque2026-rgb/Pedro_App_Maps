@@ -15,7 +15,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: mkdir -p www assets && cp index.html www/index.html && cp icon-*.png assets/
+      - run: |
+          mkdir -p www assets
+          cp index.html www/index.html
+          cp icon-*.png assets/
+          cp *.mp3 *.m4a *.mp4 www/ 2>/dev/null || true
       - run: npm install
       - run: npx cap add android
       - run: |
