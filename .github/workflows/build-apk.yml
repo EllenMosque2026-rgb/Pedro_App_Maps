@@ -15,9 +15,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: mkdir -p www && cp index.html www/index.html
+      - run: mkdir -p www assets && cp index.html www/index.html && cp icon-*.png assets/
       - run: npm install
       - run: npx cap add android
+      - run: npx @capacitor/assets generate --android --iconBackgroundColor '#1f8fcf' --iconBackgroundColorDark '#1f8fcf'
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
