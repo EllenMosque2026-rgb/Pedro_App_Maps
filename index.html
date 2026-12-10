@@ -189,7 +189,7 @@ button.ms{width:100%;font:inherit;text-align:left;color:var(--ink)}
 </g></svg>
 <div class="bubble" id="say"></div>
 <svg id="dk" class="dk" viewBox="0 0 60 60" role="img" aria-label="Quaquá, o patinho amigo do Pedro"><g class="b"><ellipse cx="30" cy="39" rx="18" ry="15" fill="#6fd3a8"/><ellipse cx="30" cy="43" rx="11" ry="9" fill="#e8fff4"/><ellipse cx="22" cy="54" rx="6" ry="2.5" fill="#ff9d2e"/><ellipse cx="38" cy="54" rx="6" ry="2.5" fill="#ff9d2e"/><circle cx="30" cy="20" r="14" fill="#6fd3a8"/><path d="M30 7 Q26 0 34 3Z" fill="#6fd3a8"/><path d="M18 33 Q30 40 42 33 L42 37 Q30 44 18 37Z" fill="#e5334b"/><ellipse cx="30" cy="25" rx="8" ry="4.5" fill="#ff9d2e"/><circle cx="24" cy="17" r="2.8" fill="#16384a"/><circle cx="36" cy="17" r="2.8" fill="#16384a"/><circle cx="25" cy="16" r="1" fill="#fff"/><circle cx="37" cy="16" r="1" fill="#fff"/></g></svg>
-<div class="vb"><button class="vbtn" id="vbtn" aria-label="Ligar ou desligar a voz do Pedro">🔇</button><button class="vbtn" id="mbtn" aria-label="Ligar ou desligar a música">🔕</button></div>
+<div class="vb"><button class="vbtn" id="vbtn" aria-label="Ligar ou desligar a voz do Pedro">🔇</button><button class="vbtn" id="mbtn" aria-label="Ligar ou desligar a música">🔕</button><button class="vbtn" id="zbtn" aria-label="Escolher a voz do Pedro">🎙️</button></div>
 </div>
 <main id="app"></main>
 <div id="intro"><div class="stars"></div><div class="fl"></div><div class="sun">☀️</div><div class="cl" style="top:14%;animation-duration:38s;animation-delay:-12s">☁️</div><div class="cl" style="top:24%;animation-duration:52s;animation-delay:-30s;font-size:2.2rem">☁️</div><div class="cl" style="top:40%;animation-duration:44s;animation-delay:-5s">☁️</div><div class="plane">✈️</div>
@@ -256,14 +256,14 @@ var st={cont:"all",mode:"flag",q:null,streak:0,wrong:0,done:false,voice:false,go
 try{var s=localStorage.getItem("pedro-got");if(s)st.got=JSON.parse(s)||{}}catch(e){}
 function save(){try{localStorage.setItem("pedro-v2",JSON.stringify({got:st.got,stats:st.stats,col:st.col,md:st.md,lv:st.lv,les:st.les}))}catch(e){}}
 var app=document.getElementById("app"),say=document.getElementById("say"),pedro=document.getElementById("pedro");
-function pickVoice(){try{var v=speechSynthesis.getVoices();return v.filter(function(x){return /pt[-_]BR/i.test(x.lang)})[0]||v.filter(function(x){return /^pt/i.test(x.lang)})[0]||null}catch(e){return null}}
+function pickVoice(){try{var v=speechSynthesis.getVoices();if(st.vn){var f0=v.filter(function(x){return x.name===st.vn})[0];if(f0)return f0}return v.filter(function(x){return /pt[-_]BR/i.test(x.lang)})[0]||v.filter(function(x){return /^pt/i.test(x.lang)})[0]||null}catch(e){return null}}
 function ntts(){try{return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech}catch(e){return null}}
 function stopSpeak(){var N=ntts();if(N){try{N.stop()}catch(e){}}if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}}
 function speak(t,cb){var done=false;function fin(){if(!done){done=true;if(cb)cb()}}
  var N=ntts();
- if(N){try{N.stop()}catch(e){}try{N.speak({text:t,lang:"pt-BR",rate:1,pitch:1.15,volume:1,category:"ambient"}).then(fin,fin)}catch(e){fin()}setTimeout(fin,Math.min(9000,Math.max(3500,t.length*85)));return}
+ if(N){try{N.stop()}catch(e){}try{N.speak(vopts(t)).then(fin,fin)}catch(e){fin()}setTimeout(fin,Math.min(9000,Math.max(3500,t.length*85)));return}
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){setTimeout(fin,50);return}
- try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=.92;u.pitch=1.15;var v=pickVoice();if(v)u.voice=v;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,Math.min(9000,Math.max(3500,t.length*85)))}catch(e){fin()}}
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=1;u.pitch=tonePitch();var v=pickVoice();if(v)u.voice=v;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,Math.min(9000,Math.max(3500,t.length*85)))}catch(e){fin()}}
 function talk(t){say.textContent=t;if(st.voice)speak(t)}
 function hop(){var dk=document.getElementById("dk");dk.classList.remove("hop");void dk.getBoundingClientRect();dk.classList.add("hop");pedro.classList.remove("hop","hi");void pedro.getBoundingClientRect();pedro.classList.add("hop","hi");clearTimeout(hop.t);hop.t=setTimeout(function(){pedro.classList.remove("hi")},1800)}
 document.getElementById("vbtn").onclick=function(){st.voice=!st.voice;this.textContent=st.voice?"🔊":"🔇";if(st.voice)talk(say.textContent);else stopSpeak()};
@@ -391,7 +391,7 @@ function tapMap(g){
  function show(){if(shown)return;shown=true;ip.classList.remove("walk");ip.classList.add("wv");idk.classList.add("calm");document.getElementById("ib").classList.add("show");document.getElementById("go").classList.add("show")}
  ip.addEventListener("animationend",function(e){if(e.target===ip)show()});
  setTimeout(show,3400);
- document.getElementById("go").onclick=function(){it.classList.add("out");music(true);beep(true);st.voice=true;document.getElementById("vbtn").textContent="🔊";setTimeout(function(){it.remove();hop()},600)};
+ document.getElementById("go").onclick=function(){it.classList.add("out");setTrack("play");music(true);beep(true);st.voice=true;document.getElementById("vbtn").textContent="🔊";setTimeout(function(){it.remove();hop()},600)};
 })();
 
 function getAC(){if(!window._ac)window._ac=new (window.AudioContext||window.webkitAudioContext)();if(window._ac.state==="suspended")window._ac.resume();return window._ac}
@@ -400,7 +400,7 @@ function note(a,f,t,d,v,ty){var o=a.createOscillator(),g=a.createGain();o.type=t
 function mstep(){try{var a=getAC(),t=a.currentTime,i=mus.i++%32,n=MEL[i];if(n!==null)note(a,523.25*Math.pow(2,n/12),t,.3,.04,"triangle");if(i%4===0)note(a,130.81*Math.pow(2,BASS[(i/4)|0]/12),t,1,.05,"sine")}catch(e){}}
 function music(on){mus.on=on;clearInterval(mus.t);document.getElementById("mbtn").textContent=on?"🎵":"🔕";if(on)mus.t=setInterval(mstep,280)}
 document.getElementById("mbtn").onclick=function(){music(!mus.on)};
-document.addEventListener("visibilitychange",function(){clearInterval(mus.t);if(!document.hidden&&mus.on)mus.t=setInterval(mstep,280)});
+document.addEventListener("visibilitychange",function(){clearInterval(MU.t);MU.t=0;if(!document.hidden&&mus.on)startSched()});
 function setupMap(){
  var svg=document.getElementById("map"),base=V[st.cont],vb=base.slice(),P={},start,moved=false,pd=0;
  function apply(){svg.setAttribute("viewBox",vb.join(" "));var r=vb[2]*.03;svg.querySelectorAll(".pin").forEach(function(g){var l=LL[g.dataset.k],y=90-l[1],d=g.querySelector(".dot"),t=g.querySelector("text");d.setAttribute("r",r);d.setAttribute("stroke-width",r*.25);t.setAttribute("font-size",r*1.5);t.setAttribute("y",y-r*1.5);t.setAttribute("stroke-width",r*.4)})}
@@ -818,6 +818,74 @@ function qzEnd(){
 [8,10].forEach(function(n){MS.push({id:"qb"+n,i:"🏆",t:"Quiz: "+n+" acertos em 10",n:n,f:function(){return st.stats.qbest||0}})});
 MS.push({id:"qa25",i:"🎤",t:"Acerte 25 perguntas do quiz",n:25,f:function(){return st.stats.quiz||0}});
 MS.forEach(function(m){if(m.f()>=m.n)st.md[m.id]=1});
+
+function tonePitch(){return {n:1,b:1.25,g:.75}[st.tone]||1.25}
+function vopts(t){var o={text:t,lang:"pt-BR",rate:1,pitch:tonePitch(),volume:1,category:"ambient"};if(st.vi!=null)o.voice=st.vi;return o}
+function svz(){try{localStorage.setItem("pedro-voz",JSON.stringify({i:st.vi,n:st.vn,t:st.tone}))}catch(e){}}
+var VZL=[];
+function loadVoices(cb){
+ var N=ntts();
+ function pt(a){return a.filter(function(v){return /^pt/i.test((v.l||"").replace("_","-"))})}
+ if(N&&N.getSupportedVoices){N.getSupportedVoices().then(function(r){VZL=pt((r.voices||[]).map(function(v,i){return{i:i,n:v.name||v.voiceURI,l:v.lang||""}}));cb()},function(){cb()})}
+ else if(window.speechSynthesis){VZL=pt(speechSynthesis.getVoices().map(function(v,i){return{i:i,n:v.name,l:v.lang}}));cb()}
+ else cb();
+}
+function autoVoice(){loadVoices(function(){if(st.vi!=null||st.vn||!VZL.length)return;var m=VZL.filter(function(v){return /ptd|felipe|daniel|ricardo|male|mascul/i.test(v.n)&&!/female|femin/i.test(v.n)})[0];if(m){st.vi=ntts()?m.i:null;st.vn=ntts()?null:m.n}})}
+try{var vz=JSON.parse(localStorage.getItem("pedro-voz")||"null");if(vz){st.vi=vz.i;st.vn=vz.n;st.tone=vz.t}}catch(e){}
+if(!st.tone)st.tone="b";
+autoVoice();try{if(window.speechSynthesis)speechSynthesis.onvoiceschanged=autoVoice}catch(e){}
+document.getElementById("zbtn").onclick=voz;
+function voz(){
+ app.innerHTML='<div class="bar"><button class="link" id="back">🏠</button><span>🎙️ Voz</span></div><h1 class="ht">Voz do Pedro</h1><p style="text-align:center;font-weight:600;margin:0 0 8px">Toque numa voz para ouvir e escolha a de menino.</p><div id="vl"></div><h2>Tom da voz</h2><div class="chips2" id="tn" style="grid-template-columns:repeat(3,1fr)"></div>';
+ document.getElementById("back").onclick=home;
+ function demo(){speak("Oi! Eu sou o Pedro. Vamos explorar o mundo juntos?")}
+ function draw(){
+  var h="";
+  VZL.forEach(function(v,k){var on=ntts()?st.vi===v.i:st.vn===v.n;h+='<button class="ms'+(on?" ok":"")+'" data-k="'+k+'"><b>🎙️</b><div><div class="mt">Voz '+(k+1)+(/network|rede/i.test(v.n)?" (online)":"")+'</div><small>'+v.n+'</small></div><em>'+(on?"✅":"▶️")+'</em></button>'});
+  if(!VZL.length)h='<div class="sl"><p>Não encontrei vozes em português. Instale a voz em Configurações > Texto para fala.</p></div>';
+  document.getElementById("vl").innerHTML=h;
+  var T=[["n","🙂","Normal"],["b","👦","Menino"],["g","🧔","Grave"]],th="";
+  T.forEach(function(t){th+='<button class="cc'+(st.tone===t[0]?" on":"")+'" data-t="'+t[0]+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>'});
+  document.getElementById("tn").innerHTML=th;
+  app.querySelectorAll("button.ms").forEach(function(b){b.onclick=function(){var v=VZL[+b.dataset.k];if(ntts()){st.vi=v.i;st.vn=null}else{st.vn=v.n;st.vi=null}svz();draw();demo()}});
+  app.querySelectorAll("button.cc").forEach(function(b){b.onclick=function(){st.tone=b.dataset.t;svz();draw();demo()}});
+ }
+ loadVoices(draw);
+ say.textContent="Escolha a minha voz!";
+}
+
+var MU={t:0,track:"intro",step:0,next:0,dt:.3,bus:null},PRG=[[0,0],[7,0],[9,1],[5,0],[0,0],[7,0],[5,0],[7,0]],PT=[[0,1,2,1,3,2,1,-1],[2,-1,1,2,3,-1,2,1],[0,-1,1,-1,2,1,0,-1],[1,2,3,2,1,-1,0,-1]],
+IM=[0,4,7,12,7,4,7,12,9,12,14,12,9,7,5,7,4,7,9,7,5,4,2,4,7,5,4,2,0,null,0,null],IP=[0,5,7,0];
+function hz(n){return 261.63*Math.pow(2,n/12)}
+function mbus(){
+ if(MU.bus)return MU.bus;
+ var a=getAC(),g=a.createGain(),lp=a.createBiquadFilter(),cv=a.createConvolver(),wet=a.createGain(),len=Math.floor(a.sampleRate*1.8),buf=a.createBuffer(2,len,a.sampleRate);
+ for(var c=0;c<2;c++){var d=buf.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}
+ cv.buffer=buf;wet.gain.value=.3;g.gain.value=.6;lp.type="lowpass";lp.frequency.value=2200;
+ g.connect(lp);lp.connect(a.destination);lp.connect(cv);cv.connect(wet);wet.connect(a.destination);
+ return MU.bus=g;
+}
+function tone(f,t,d,v,ty,att){var a=getAC(),o=a.createOscillator(),g=a.createGain();o.type=ty||"sine";o.frequency.value=f;o.connect(g);g.connect(mbus());att=att||.02;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05)}
+function mark(f,t,d,v){tone(f,t,d,v,"sine",.012);tone(f*2,t,d*.45,v*.3,"sine",.01)}
+function pad(r,m,t,d){[0,m?3:4,7].forEach(function(i){tone(hz(r+i),t,d,.03,"triangle",.5)})}
+function stepPlay(t){
+ var i=MU.step,bar=Math.floor(i/8),b=i%8,pr=PRG[bar%8],r=pr[0],m=pr[1],ct=[r,r+(m?3:4),r+7,r+12],k=PT[(bar*3+(bar>>2))%4][b],dt=MU.dt;
+ if(b===0){pad(r,m,t,dt*8.5);tone(hz(r-12),t,dt*3.5,.07,"sine",.03)}
+ if(b===4)tone(hz(r-5),t,dt*3,.05,"sine",.03);
+ if(k>=0)mark(hz(ct[k]+12),t+(b%2?.02:0),dt*2.2,.05);
+}
+function stepIntro(t){
+ var i=MU.step%32,b=i%8,r=IP[Math.floor(i/8)],dt=MU.dt,n=IM[i];
+ if(n!==null)mark(hz(n+12),t,dt*1.8,.06);
+ if(b===0){pad(r,0,t,dt*8);tone(hz(r-12),t,dt*3,.08,"sine",.02)}
+ if(b===4)tone(hz(r-5),t,dt*3,.06,"sine",.02);
+}
+function sched(){try{var a=getAC();if(a.state==="suspended")a.resume();while(MU.next<a.currentTime+.3){MU.dt=MU.track==="intro"?.25:.37;(MU.track==="intro"?stepIntro:stepPlay)(MU.next);MU.next+=MU.dt;MU.step++}}catch(e){}}
+function startSched(){try{clearInterval(MU.t);var a=getAC();MU.next=Math.max(MU.next,a.currentTime+.05);MU.t=setInterval(sched,90)}catch(e){}}
+function setTrack(k){MU.track=k;MU.step=0;try{MU.next=getAC().currentTime+.1}catch(e){}}
+function music(on){mus.on=on;clearInterval(MU.t);MU.t=0;document.getElementById("mbtn").textContent=on?"🎵":"🔕";if(on)startSched()}
+["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(){try{var a=getAC();if(a.state==="suspended")a.resume()}catch(e){}},{passive:true})});
+setTrack("intro");music(true);
 
 home();
 </script>
