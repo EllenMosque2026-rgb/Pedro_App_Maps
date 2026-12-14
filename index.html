@@ -59,7 +59,7 @@ h2{font-size:1.1rem;margin:16px 0 8px}
 .ld{fill:var(--land);stroke:var(--ink);stroke-width:.4px}
 .pin{cursor:pointer}.pulse{animation:pls .7s infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes pls{to{transform:scale(1.7)}}
-#intro{position:fixed;inset:0;z-index:99;background:linear-gradient(#0b2230,#1f5f7d 55%,#ffb84a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 30px) 18px calc(env(safe-area-inset-bottom,0px) + 22px);overflow:hidden;transition:opacity .6s}
+#intro{position:fixed;inset:0;z-index:99;background:linear-gradient(#071a3a,#173f7a 55%,#6fa8dc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 30px) 18px calc(env(safe-area-inset-bottom,0px) + 22px);overflow:hidden;transition:opacity .6s}
 #intro.out{opacity:0;pointer-events:none}
 #intro>*{position:relative;z-index:2}
 #intro .stars,#intro .fl,#intro .plane{position:absolute;z-index:1}
@@ -75,7 +75,7 @@ h2{font-size:1.1rem;margin:16px 0 8px}
 .bot{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center}
 .ibub{background:#fff;color:#16384a;border-radius:20px;padding:10px 16px;font-weight:600;text-align:center;opacity:0;transition:opacity .5s}
 .stage{position:relative;width:100%;height:180px;display:flex;justify-content:center;align-items:flex-end}
-.hill{position:absolute;left:-30%;right:-30%;bottom:-30px;height:80px;background:#4cae6f;border-radius:50% 50% 0 0}
+.hill{position:absolute;left:-30%;right:-30%;bottom:-30px;height:80px;background:#f4fbff;border-radius:50% 50% 0 0}
 #ip{position:relative;width:110px;animation:walkin 2.8s ease-out both}
 @keyframes walkin{from{transform:translateX(-110vw)}}
 #go{opacity:0;pointer-events:none;transition:opacity .5s;margin-top:18px}
@@ -169,6 +169,14 @@ button.ms{width:100%;font:inherit;text-align:left;color:var(--ink)}
 .pks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 .pkb{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:10px;box-shadow:0 5px 0 var(--ink);font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px}
 .pkb svg{width:80px;height:100px}.pkb b{font-size:1.2rem}.pkb small{text-align:center;font-weight:600}.pkb.on{background:var(--sun);color:#16384a}
+.m12{background:linear-gradient(90deg,#e63946,#2a9d8f);color:#fff;grid-column:1/-1;flex-direction:row;justify-content:center;gap:16px;font-size:1.7rem}.m12 i{font-size:3rem}
+.tt{text-align:center}.sub{font-weight:700;font-size:1.1rem;color:#ffd23f;margin-top:8px;text-shadow:0 2px 0 #071a3a}
+#intro .lights{position:absolute;top:0;left:0;right:0;z-index:1;font-size:1rem;white-space:nowrap;overflow:hidden;text-align:center;animation:blk 1.2s ease-in-out infinite alternate}
+@keyframes blk{to{opacity:.35}}
+.fl span.sn{bottom:auto;top:-60px;animation-name:fall}
+@keyframes fall{to{transform:translateY(115vh) rotate(160deg)}}
+.rb{box-shadow:none;border-radius:0;width:auto;height:auto;margin-left:0;transform:translateX(-50%);bottom:34px}.rb::after{content:"🎄🎁🎄";font-size:3.2rem;letter-spacing:8px}
+.m13{background:linear-gradient(90deg,#ffd166,#ff9de2);grid-column:1/-1;flex-direction:row;justify-content:center;gap:16px;font-size:1.6rem}.m13 i{font-size:3rem}
 </style>
 </head>
 <body>
@@ -196,11 +204,11 @@ button.ms{width:100%;font:inherit;text-align:left;color:var(--ink)}
 <div class="vb"><button class="vbtn" id="vbtn" aria-label="Ligar ou desligar a voz do Pedro">🔇</button><button class="vbtn" id="mbtn" aria-label="Ligar ou desligar a música">🔕</button><button class="vbtn" id="zbtn" aria-label="Escolher a voz do Pedro">🎙️</button></div>
 </div>
 <main id="app"></main>
-<div id="intro"><div class="stars"></div><div class="fl"></div><div class="sun">☀️</div><div class="cl" style="top:14%;animation-duration:38s;animation-delay:-12s">☁️</div><div class="cl" style="top:24%;animation-duration:52s;animation-delay:-30s;font-size:2.2rem">☁️</div><div class="cl" style="top:40%;animation-duration:44s;animation-delay:-5s">☁️</div><div class="plane">✈️</div>
-<h1><span style="--i:0;color:#ffc93c">P</span><span style="--i:1;color:#ff6b57">e</span><span style="--i:2;color:#5fcfae">d</span><span style="--i:3;color:#8fb8ff">r</span><span style="--i:4;color:#ffffff">o</span><br><span style="--i:5;color:#ffc93c">p</span><span style="--i:6;color:#ff6b57">e</span><span style="--i:7;color:#5fcfae">l</span><span style="--i:8;color:#8fb8ff">o</span>&nbsp;<span style="--i:9;color:#ffffff">M</span><span style="--i:10;color:#ffc93c">u</span><span style="--i:11;color:#ff6b57">n</span><span style="--i:12;color:#5fcfae">d</span><span style="--i:13;color:#8fb8ff">o</span></h1>
+<div id="intro"><div class="stars"></div><div class="lights">🔴🟡🟢🔵🔴🟡🟢🔵🔴🟡🟢🔵🔴🟡🟢🔵🔴🟡🟢🔵</div><div class="fl"></div><div class="sun" style="animation:none">🌙</div><div class="cl" style="top:14%;animation-duration:38s;animation-delay:-12s">☁️</div><div class="cl" style="top:24%;animation-duration:52s;animation-delay:-30s;font-size:2.2rem">☁️</div><div class="cl" style="top:40%;animation-duration:44s;animation-delay:-5s">☁️</div><div class="plane">🎅🛷🦌🦌</div>
+<div class="tt"><h1><span style="--i:0;color:#ff4d4d">P</span><span style="--i:1;color:#ffffff">e</span><span style="--i:2;color:#3ddc84">d</span><span style="--i:3;color:#ffd23f">r</span><span style="--i:4;color:#ff4d4d">o</span><br><span style="--i:5;color:#ffffff">p</span><span style="--i:6;color:#3ddc84">e</span><span style="--i:7;color:#ffd23f">l</span><span style="--i:8;color:#ff4d4d">o</span>&nbsp;<span style="--i:9;color:#ffffff">M</span><span style="--i:10;color:#3ddc84">u</span><span style="--i:11;color:#ffd23f">n</span><span style="--i:12;color:#ff4d4d">d</span><span style="--i:13;color:#ffffff">o</span></h1><div class="sub">🎄 Especial de Natal 🎄</div></div>
 <div class="bot"><div class="ibub" id="ib">Oi! Eu sou o Pedro e este é o meu amigo Quaquá. Vamos explorar o mundo?</div>
 <div class="stage"><div class="rb"></div><div class="hill"></div><div id="ip"></div><div id="idk"></div><div id="ie"></div><div id="im2"></div></div>
-<button class="btn" id="go">🚀 Vamos explorar!</button></div></div>
+<button class="btn" id="go">🎁 Vamos explorar!</button></div></div>
 
 
 <script>
@@ -258,7 +266,7 @@ var D=[
 var F=function(c){return String.fromCodePoint.apply(null,c.split("").map(function(x){return 127397+x.charCodeAt(0)}))};
 var st={cont:"all",mode:"flag",q:null,streak:0,wrong:0,done:false,voice:false,got:{}};
 try{var s=localStorage.getItem("pedro-got");if(s)st.got=JSON.parse(s)||{}}catch(e){}
-function save(){try{localStorage.setItem("pedro-v2",JSON.stringify({got:st.got,stats:st.stats,col:st.col,md:st.md,lv:st.lv,les:st.les,wm:st.wm}))}catch(e){}}
+function save(){try{localStorage.setItem("pedro-v2",JSON.stringify({got:st.got,stats:st.stats,col:st.col,md:st.md,lv:st.lv,les:st.les,wm:st.wm,shop:st.shop}))}catch(e){}}
 var app=document.getElementById("app"),say=document.getElementById("say"),pedro=document.getElementById("pedro");
 function pickVoice(){try{var v=speechSynthesis.getVoices();if(st.vn){var f0=v.filter(function(x){return x.name===st.vn})[0];if(f0)return f0}return v.filter(function(x){return /pt[-_]BR/i.test(x.lang)})[0]||v.filter(function(x){return /^pt/i.test(x.lang)})[0]||null}catch(e){return null}}
 function ntts(){try{return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech}catch(e){return null}}
@@ -279,9 +287,9 @@ function count(){return Object.keys(st.got).length}
 function home(){
  var cs=[["all","🌍","Mundo"],["S","🦜","Am. do Sul"],["N","🗽","Am. do Norte"],["E","🏰","Europa"],["A","🦁","África"],["Z","🐼","Ásia"],["O","🦘","Oceania"]],ch="";
  cs.forEach(function(c){ch+='<button class="cc'+(st.cont===c[0]?" on":"")+'" data-c="'+c[0]+'"><i>'+c[1]+'</i><span>'+c[2]+'</span></button>'});
- var M=[["g10","m11","🌎","Mundo Aberto",Object.keys(st.wm.lm).length+"/10"],["g7","m8","🏃","Aventura",Object.keys(st.lv).length+"/18"],["g8","m9","📚","Escola",Object.keys(st.les).length+"/"+LS.length],["g9","m10","⏱️","Quiz do Pedro",""],["g1","m1","🚩","Bandeiras",""],["g2","m2","🧭","Continentes",""],["g5","m3","🏛️","Capitais",""],["g3","m4","🗺️","Mapa",""],["g4","m5","🎨","Colorir",""],["g6","m6","🏅","Missões",Object.keys(st.md).length+"/"+MS.length],["pp","m7","🛂","Passaporte",count()+"/"+D.length]],mh="";
+ var M=[["g11","m12","🎄","Natal",""],["g10","m11","🌎","Mundo Aberto",Object.keys(st.wm.lm).length+"/"+LM.length],["g7","m8","🏃","Aventura",Object.keys(st.lv).length+"/"+LVI.length],["g8","m9","📚","Escola",Object.keys(st.les).length+"/"+LS.length],["g12","m13","🛍️","Loja do Pedro",""],["g9","m10","⏱️","Quiz do Pedro",""],["g1","m1","🚩","Bandeiras",""],["g2","m2","🧭","Continentes",""],["g5","m3","🏛️","Capitais",""],["g3","m4","🗺️","Mapa",""],["g4","m5","🎨","Colorir",""],["g6","m6","🏅","Missões",Object.keys(st.md).length+"/"+MS.length],["pp","m7","🛂","Passaporte",count()+"/"+D.length]],mh="";
  M.forEach(function(m){mh+='<button class="mb '+m[1]+'" id="'+m[0]+'"><i>'+m[2]+'</i><span>'+m[3]+'</span>'+(m[4]?'<em>'+m[4]+'</em>':'')+'</button>'});
- app.innerHTML='<h1 class="ht">Pedro pelo Mundo</h1><div class="menu">'+mh+'</div><h2>Onde explorar nos jogos?</h2><div class="chips2">'+ch+'</div>';
+ app.innerHTML='<h1 class="ht">🎄 Pedro pelo Mundo 🎄</h1><div class="menu">'+mh+'</div><h2>Onde explorar nos jogos?</h2><div class="chips2">'+ch+'</div>';
  talk("Oi! Eu sou o Pedro, e este é o Quaquá. Vamos viajar pelo mundo juntos?");
  app.querySelectorAll(".cc").forEach(function(b){b.onclick=function(){st.cont=b.dataset.c;home()}});
  document.getElementById("g1").onclick=function(){st.mode="flag";st.streak=0;next()};
@@ -292,8 +300,10 @@ function home(){
  document.getElementById("g6").onclick=missions;
  document.getElementById("g7").onclick=adv;
  document.getElementById("g8").onclick=lessons;
+ document.getElementById("g12").onclick=loja;
  document.getElementById("g9").onclick=qz;
  document.getElementById("g10").onclick=ow;
+ document.getElementById("g11").onclick=natal;
  document.getElementById("pp").onclick=passport;
 }
 
@@ -389,9 +399,9 @@ function tapMap(g){
 }
 (function(){
  var it=document.getElementById("intro"),ip=document.getElementById("ip"),fl=document.querySelector(".fl"),shown=false;
- var idk=document.getElementById("idk");document.getElementById("ie").innerHTML=dogSVG("e");document.getElementById("im2").innerHTML=dogSVG("m");idk.innerHTML=document.getElementById("dk").outerHTML.replace('id="dk"','');
- ip.innerHTML=document.getElementById("pedro").outerHTML.replace('id="pedro"','');
- for(var i=0;i<14;i++){var s=document.createElement("span");s.textContent=F(D[Math.floor(Math.random()*D.length)][0]);s.style.left=(Math.random()*90)+"%";s.style.animationDuration=(7+Math.random()*7)+"s";s.style.animationDelay=(-Math.random()*10)+"s";fl.appendChild(s)}
+ var idk=document.getElementById("idk");document.getElementById("ie").innerHTML=xmas(dogSVG("e"),"g");document.getElementById("im2").innerHTML=xmas(dogSVG("m"),"g");idk.innerHTML=xmas(document.getElementById("dk").outerHTML.replace('id="dk"',''),"d");
+ ip.innerHTML=xmas(document.getElementById("pedro").outerHTML.replace('id="pedro"',''),"p");
+ for(var i=0;i<22;i++){var s=document.createElement("span");s.textContent=["❄️","❄️","❄️","🎁","⭐","🎄","🔔"][i%7];s.className="sn";s.style.left=(Math.random()*90)+"%";s.style.animationDuration=(7+Math.random()*7)+"s";s.style.animationDelay=(-Math.random()*10)+"s";fl.appendChild(s)}
  ip.classList.add("walk");
  function show(){if(shown)return;shown=true;ip.classList.remove("walk");ip.classList.add("wv");idk.classList.add("calm");document.getElementById("ib").classList.add("show");document.getElementById("go").classList.add("show")}
  ip.addEventListener("animationend",function(e){if(e.target===ip)show()});
@@ -483,12 +493,46 @@ var NEW=[["GY","Guiana","S","Georgetown","A Guiana fala inglês e tem muitas cac
 ["KH","Camboja","Z","Phnom Penh","Lá fica o templo Angkor Wat."],
 ["JO","Jordânia","Z","Amã","Lá fica Petra, a cidade esculpida na pedra."],
 ["PG","Papua-Nova Guiné","O","Porto Moresby","Tem aves-do-paraíso bem coloridas."]];
+var NEW2=[["SV","El Salvador","N","San Salvador","Tem vulcões e praias ótimas para surfar."],
+["HN","Honduras","N","Tegucigalpa","Lá ficam as ruínas maias da cidade de Copán."],
+["BZ","Belize","N","Belmopan","Tem uma enorme barreira de corais no mar."],
+["TT","Trinidad e Tobago","N","Port of Spain","Lá acontece um carnaval cheio de cores."],
+["BB","Barbados","N","Bridgetown","É uma ilha do Caribe com praias de água clarinha."],
+["SK","Eslováquia","E","Bratislava","Tem muitos castelos e montanhas."],
+["BG","Bulgária","E","Sófia","Lá se plantam muitas rosas perfumadas."],
+["RS","Sérvia","E","Belgrado","Belgrado fica onde dois rios se encontram."],
+["LT","Lituânia","E","Vilnius","Lá se encontra o âmbar, uma pedra dourada."],
+["LV","Letônia","E","Riga","Mais da metade do país é coberta por florestas."],
+["EE","Estônia","E","Tallinn","Tem uma cidade antiga cercada por muralhas."],
+["MT","Malta","E","Valeta","É formada por pequenas ilhas no mar."],
+["LU","Luxemburgo","E","Luxemburgo","É um dos menores países da Europa."],
+["AL","Albânia","E","Tirana","Tem montanhas e praias muito bonitas."],
+["UG","Uganda","A","Kampala","Lá vivem os gorilas-da-montanha."],
+["RW","Ruanda","A","Kigali","É chamada de terra das mil colinas."],
+["ZW","Zimbábue","A","Harare","Lá ficam as cataratas Vitória, junto com a Zâmbia."],
+["BW","Botsuana","A","Gaborone","Tem muitos elefantes soltos na natureza."],
+["ML","Mali","A","Bamako","Lá fica Tombuctu, uma cidade antiga no deserto."],
+["GA","Gabão","A","Libreville","Tem florestas cheias de animais."],
+["LB","Líbano","Z","Beirute","Na bandeira do Líbano tem um cedro, árvore muito antiga."],
+["IQ","Iraque","Z","Bagdá","Fica entre dois grandes rios: o Tigre e o Eufrates."],
+["KW","Kuwait","Z","Cidade do Kuwait","Fica no Oriente Médio, perto do mar."],
+["OM","Omã","Z","Mascate","Tem desertos, praias e castelos antigos."],
+["BH","Bahrein","Z","Manama","É formado por várias ilhas."],
+["UZ","Uzbequistão","Z","Tashkent","Tem cidades antigas da Rota da Seda."],
+["MM","Mianmar","Z","Naypyidaw","Lá existem milhares de templos antigos."],
+["LA","Laos","Z","Vientiane","Tem cachoeiras de água azul-turquesa."],
+["BT","Butão","Z","Timphu","Fica nas montanhas do Himalaia."],
+["MV","Maldivas","Z","Malé","São ilhas de mar azul e areia branca."],
+["SB","Ilhas Salomão","O","Honiara","São muitas ilhas ótimas para mergulhar."],
+["VU","Vanuatu","O","Port Vila","Tem vulcões ativos e praias lindas."]];
+NEW=NEW.concat(NEW2);
 NEW.forEach(function(d){D.push(d)});
 var CO="SNEAZO";D.sort(function(a,b){return CO.indexOf(a[2])-CO.indexOf(b[2])});
 D.forEach(function(d){DM[d[0]]=d});
 "GY:-59,5;SR:-56,4;DO:-70,19;BS:-77,25;GT:-90.5,15.5;NI:-85,13;HT:-72.5,19;PL:19,52;AT:14,47.5;BE:4.5,50.5;DK:10,56;FI:26,64;IS:-19,65;UA:32,49;RU:38,56;CZ:15.5,49.8;HU:19,47;HR:16,45;RO:25,46;DZ:3,28;GH:-1,8;SN:-14.5,14.5;TZ:35,-6;CV:-23.5,16;MG:47,-19;TN:9.5,34;NA:17,-22;CM:12,6;CI:-5.5,7.5;CD:23,-3;ZM:28,-14;VN:106,16;PH:122,13;MY:102,4;SG:103.8,1.4;PK:70,30;BD:90,24;IR:54,32;AE:54,24;NP:84,28;LK:80.7,7.8;MN:104,47;KZ:67,48;QA:51.2,25.3;KH:105,12.5;JO:36,31;PG:144,-6.5".split(";").forEach(function(s){var a=s.split(":"),b=a[1].split(",");LL[a[0]]=[+b[0],+b[1]]});
-st.stats={};st.col={};st.md={};st.lv={};st.les={};st.wm={m:0,s:0,chr:"pedro",it:{},lm:{},stars:0,bones:0,boxes:0};
-try{var v2=JSON.parse(localStorage.getItem("pedro-v2")||"null");if(v2){st.got=v2.got||st.got;st.stats=v2.stats||{};st.col=v2.col||{};st.md=v2.md||{};st.lv=v2.lv||{};st.les=v2.les||{};st.wm=v2.wm||st.wm}}catch(e){}
+"SV:-88.9,13.7;HN:-86.6,14.8;BZ:-88.7,17.2;TT:-61.3,10.5;BB:-59.5,13.2;SK:19.5,48.7;BG:25.5,42.7;RS:21,44;LT:24,55.3;LV:25,57;EE:25.5,58.7;MT:14.4,35.9;LU:6.1,49.8;AL:20,41;UG:32.5,1.4;RW:29.9,-2;ZW:29.8,-19;BW:24,-22;ML:-4,17;GA:11.8,-0.8;LB:35.9,33.9;IQ:44,33;KW:47.6,29.3;OM:57,21;BH:50.6,26;UZ:64,41;MM:96,21;LA:103,19;BT:90.4,27.5;MV:73.5,3.2;SB:160,-9;VU:168,-16".split(";").forEach(function(s){var a=s.split(":"),b=a[1].split(",");LL[a[0]]=[+b[0],+b[1]]});
+st.stats={};st.col={};st.md={};st.lv={};st.les={};st.shop={own:{},eq:{hat:"",gl:"",cape:"",col:""},spent:0};st.wm={m:0,s:0,chr:"pedro",it:{},lm:{},stars:0,bones:0,boxes:0,n:0,ns:0};
+try{var v2=JSON.parse(localStorage.getItem("pedro-v2")||"null");if(v2){st.got=v2.got||st.got;st.stats=v2.stats||{};st.col=v2.col||{};st.md=v2.md||{};st.lv=v2.lv||{};st.les=v2.les||{};st.wm=v2.wm||st.wm;st.shop=v2.shop||st.shop}}catch(e){}
 var MS=[],ci={S:"🦜",N:"🗽",E:"🏰",A:"🦁",Z:"🐼",O:"🦘"};
 Object.keys(C).forEach(function(k){var l=D.filter(function(d){return d[2]===k});MS.push({id:"c"+k,i:ci[k],t:"Explorador: "+C[k],n:l.length,f:function(){return l.filter(function(d){return st.got[d[0]]}).length}})});
 [10,25,50,D.length].forEach(function(n){MS.push({id:"s"+n,i:n===D.length?"🏆":"📮",t:n+" carimbos no passaporte",n:n,f:count})});
@@ -529,7 +573,7 @@ function regs(iso){
  function rc(a){return '<rect x="'+a[0]+'" y="'+a[1]+'" width="'+a[2]+'" height="'+a[3]+'"/>'}
  if(f.b)r.push('<rect'+A(f.b)+' x="0" y="0" width="30" height="20"/>');
  if(f.t){var w=f.w||f.c.split("").map(function(){return 1}),T=w.reduce(function(a,b){return a+b}),o=0;f.c.split("").forEach(function(k,j){var L=w[j]/T*(f.t==="v"?30:20);r.push(f.t==="v"?'<rect'+A(k)+' x="'+o+'" y="0" width="'+L+'" height="20"/>':'<rect'+A(k)+' x="0" y="'+o+'" width="30" height="'+L+'"/>');o+=L})}
- (f.x||[]).forEach(function(x){if(x[0]==="o")r.push('<circle'+A(x[4])+' cx="'+x[1]+'" cy="'+x[2]+'" r="'+x[3]+'"/>');else if(x[0]==="d")r.push('<polygon'+A(x[1])+' points="15,2 27,10 15,18 3,10"/>');else r.push('<g'+A(x[3])+'>'+rc(x[1])+rc(x[2])+'</g>')});
+ (f.x||[]).forEach(function(x){if(x[0]==="o")r.push('<circle'+A(x[4])+' cx="'+x[1]+'" cy="'+x[2]+'" r="'+x[3]+'"/>');else if(x[0]==="d")r.push('<polygon'+A(x[1])+' points="15,2 27,10 15,18 3,10"/>');else if(x[0]==="t")r.push('<polygon'+A(x[1])+' points="0,0 13,10 0,20"/>');else if(x[0]==="r")r.push('<rect'+A(x[5])+' x="'+x[1]+'" y="'+x[2]+'" width="'+x[3]+'" height="'+x[4]+'"/>');else r.push('<g'+A(x[3])+'>'+rc(x[1])+rc(x[2])+'</g>')});
  return r;
 }
 function colorq(){
@@ -589,7 +633,7 @@ FJ:{sky:["#6fe0ee","#fff4cc"],gr:"#ecd48a",dc:["🌴","🐠","🥥"],big:"🏝�
 var gy=250,PH=66,G=null,SPR=null;
 function mul(a){return function(){a|=0;a=a+1831565813|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function build(i){
- var iso=LVI[i],th=Object.assign({},TH[DM[iso][2]],CT2[iso]||{}),rnd=mul(i*7919+13),L=4200+(i%3)*600+((i/3)|0)*150,ob=[],gp=[],co=[],x=700,k=0;
+ var iso=LVI[i],th=Object.assign({},TH[DM[iso][2]],CT2[iso]||{}),rnd=mul(i*7919+13),L=4200+(i%3)*600+Math.min(5,(i/3)|0)*150,ob=[],gp=[],co=[],x=700,k=0;
  function arc(cx,n){for(var j=-2;j<=2;j++){var d=j*30;co.push({x:cx+d,y:gy-30-60*(1-Math.pow(d/60,2))})}}
  while(x<L-700){var r=rnd();
   if(r<.5){ob.push({x:x,w:30,h:34,e:th.ob[k%2]});arc(x+12);x+=340+rnd()*120}
@@ -597,7 +641,7 @@ function build(i){
   else{for(var j=0;j<5;j++)co.push({x:x+j*36,y:gy-24});x+=300}
   k++}
  [.25,.55,.85].forEach(function(f){var o=ob[Math.floor(ob.length*f)]||ob[0];co.push({x:o.x+15,y:gy-112,s:1})});
- var bo=ob[Math.floor(ob.length*.4)]||ob[0];co.push({x:bo.x-95,y:gy-26,b:1});return {i:i,iso:iso,th:th,L:L,sp:215+i*4,ob:ob,gp:gp,co:co};
+ var bo=ob[Math.floor(ob.length*.4)]||ob[0];co.push({x:bo.x-95,y:gy-26,b:1});return {i:i,iso:iso,th:th,L:L,sp:Math.min(290,215+i*4),ob:ob,gp:gp,co:co};
 }
 function sprites(){
  if(SPR)return SPR;
@@ -635,7 +679,7 @@ function play(i){
  var cv=document.getElementById("cv"),ctx=cv.getContext("2d"),dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect();
  cv.width=Math.max(200,r.width)*dpr;cv.height=Math.max(200,r.height)*dpr;
  var S=cv.height/300,W=cv.width/S;
- G=lv;G.cam=0;G.P={y:gy-PH,vy:0,on:true,fl:0,inv:0};G.hp=3;G.coins=0;G.bones=0;G.stars=0;G.hits=0;G.run=false;G.end=false;G.t=0;G.last=0;G.dy=gy-38;
+ G=lv;G.cam=0;G.P={y:gy-PH,vy:0,on:true,fl:0,inv:0};G.hp=3;G.coins=0;G.bones=0;G.stars=0;G.hits=0;G.boss=(i%3===2)?{x:300,st:"in",hp:3,inv:0,pz:0,dead:false,t:0,fx:0,e:BOSSE[Math.floor(i/3)]||"🐻"}:null;G.run=false;G.end=false;G.t=0;G.last=0;G.dy=gy-38;
  var g=G;
  document.getElementById("back").onclick=function(){g.stop=true;adv()};
  function tap(){if(g.end)return;if(!g.run){g.run=true;return}var P=g.P;if(P.on){P.vy=-520;P.on=false;sfx("jump")}else if(!P.fl){P.fl=1;P.vy=-430;st.stats.flap=(st.stats.flap||0)+1;sfx("quack")}}
@@ -646,13 +690,25 @@ function play(i){
  function lose(){g.end=true;save();var el=pop('<div class="fl2">😴</div><h2>Ops! Tente de novo!</h2><div class="r"><b>🦆</b><span>O Quaquá acredita em você!</span></div><div class="acts"><button class="re" style="background:var(--mint)" aria-label="Tentar de novo">🔁</button><button class="x" aria-label="Mapa">🗺️</button></div>');talk("Quase! Vamos tentar de novo?");el.querySelector(".re").onclick=function(){el.remove();play(i)};el.querySelector(".x").onclick=function(){el.remove();adv()}}
  function finish(){g.end=true;st.stats.coins=(st.stats.coins||0)+g.coins;st.stats.bones=(st.stats.bones||0)+g.bones;save();setTimeout(portal,500)}
  function upd(dt){
-  var P=g.P;g.t+=dt;g.cam+=g.sp*dt;if(P.inv>0)P.inv-=dt;
+  var P=g.P;g.t+=dt;var bs=g.boss;if(bs&&!bs.dead&&g.cam>=g.L-520){g.cam=g.L-520;bossUpd(dt)}else g.cam+=g.sp*dt;if(P.inv>0)P.inv-=dt;
   var wx=g.cam+92,over=g.gp.some(function(q){return wx>q.x+10&&wx<q.x+q.w-10}),ground=gy-PH;
   if(P.on&&over)P.on=false;
   if(!P.on){P.vy+=1500*dt;P.y+=P.vy*dt;if(P.y>=ground&&!over&&P.vy>=0){P.y=ground;P.vy=0;P.on=true;P.fl=0}if(P.y>340){fall();return}}
   for(var k=0;k<g.ob.length&&!g.end;k++){var o=g.ob[k],ox=o.x-g.cam;if(P.inv<=0&&ox<104&&ox+o.w>80&&P.y+PH>gy-o.h+8)hurt()}
   g.co.forEach(function(c){if(c.t)return;var sx=c.x-g.cam;if(Math.abs(sx-92)<24&&Math.abs(c.y-(P.y+PH/2))<(c.s?36:30)){c.t=1;if(c.s){g.stars++;sfx("star")}else if(c.b){g.bones++;sfx("star")}else{g.coins++;sfx("coin")}}});
   if(!g.end&&g.cam+92>=g.L)finish();
+ }
+ function bossUpd(dt){
+  var b=g.boss,P=g.P;b.t+=dt;if(b.inv>0)b.inv-=dt;
+  if(!b.talk){b.talk=1;talk("Cuidado! É o chefão! Pule em cima dele 3 vezes!")}
+  var sp=80+(3-b.hp)*30;
+  if(b.st==="in"){if(b.x>92)b.x=Math.max(92,b.x-sp*dt);else{b.pz+=dt;if(b.pz>1.4){b.st="back";b.pz=0}}}
+  else{b.x+=120*dt;if(b.x>=300){b.x=300;b.st="in"}}
+  var over=b.x<104&&b.x+56>80,feet=P.y+PH;
+  if(b.inv<=0&&over){
+   if(!P.on&&P.vy>0&&feet<=gy-26){b.hp--;b.inv=1;b.st="back";P.vy=-430;P.on=false;P.fl=0;sfx("star");if(b.hp<=0){b.dead=true;b.fx=1;st.stats.boss=(st.stats.boss||0)+1;g.stars=Math.min(3,g.stars+1);save();checkMissions();talk("Muito bem! Você derrotou o chefão!")}}
+   else if(P.inv<=0&&P.on){hurt();b.st="back"}
+  }
  }
  function im(m){return m&&m.complete&&m.naturalWidth}
  function draw(){
@@ -667,6 +723,7 @@ function play(i){
   ctx.font="38px sans-serif";g.ob.forEach(function(o){var sx=o.x-g.cam;if(sx<-50||sx>W+50)return;ctx.fillText(o.e,sx-4,gy+2)});
   g.co.forEach(function(c){if(c.t)return;var sx=c.x-g.cam;if(sx<-30||sx>W+30)return;if(c.s){ctx.font="30px sans-serif";ctx.fillText("⭐",sx-15,c.y+15)}else if(c.b){ctx.font="26px sans-serif";ctx.fillText("🦴",sx-13,c.y+13)}else{ctx.fillStyle="#ffc93c";ctx.beginPath();ctx.arc(sx,c.y,9,0,6.3);ctx.fill();ctx.strokeStyle="#b8860b";ctx.lineWidth=2;ctx.stroke()}});
   var gx=g.L-g.cam;if(gx<W+120){ctx.fillStyle="#fff";ctx.fillRect(gx,gy-150,5,150);ctx.font="64px sans-serif";ctx.fillText(F(g.iso),gx+8,gy-92);if(im(sp.e))ctx.drawImage(sp.e,gx-58,gy-46,46,46);if(im(sp.m))ctx.drawImage(sp.m,gx-104,gy-46,46,46)}
+  var bb=g.boss;if(bb&&(g.cam>=g.L-520||bb.dead)&&(!bb.dead||bb.fx>0)){ctx.save();ctx.textAlign="center";ctx.textBaseline="bottom";if(bb.dead){bb.fx-=.02;ctx.font="80px sans-serif";ctx.globalAlpha=Math.max(0,bb.fx);ctx.fillText("💥",bb.x+30,gy)}else{if(bb.inv>0&&Math.floor(g.t*14)%2)ctx.globalAlpha=.35;ctx.font="78px sans-serif";var shk=bb.st==="in"&&bb.x<=92?Math.sin(g.t*40)*3:0;ctx.fillText(bb.e,bb.x+30+shk,gy+4);ctx.globalAlpha=1;ctx.font="18px sans-serif";ctx.fillText("❤️".repeat(bb.hp)+"🖤".repeat(3-bb.hp),bb.x+30,gy-88)}ctx.restore();ctx.textAlign="left";ctx.textBaseline="bottom"}
   var dyT=P.on?gy-38:P.y+36;g.dy+=(dyT-g.dy)*.25;
   if(im(sp.d))ctx.drawImage(sp.d,22,g.dy,40,40);
   if(!(P.inv>0&&Math.floor(g.t*12)%2)){var f=!P.on?sp.j:(Math.floor(g.t*10)%2?sp.a:sp.b);if(im(f))ctx.drawImage(f,70,P.y,44,66)}
@@ -885,7 +942,7 @@ function stepIntro(t){
  if(b===0){pad(r,0,t,dt*8);tone(hz(r-12),t,dt*3,.08,"sine",.02)}
  if(b===4)tone(hz(r-5),t,dt*3,.06,"sine",.02);
 }
-function sched(){try{var a=getAC();if(a.state==="suspended")a.resume();while(MU.next<a.currentTime+.3){MU.dt=MU.track==="intro"?.25:.37;(MU.track==="intro"?stepIntro:stepPlay)(MU.next);MU.next+=MU.dt;MU.step++}}catch(e){}}
+function sched(){try{var a=getAC();if(a.state==="suspended")a.resume();while(MU.next<a.currentTime+.3){MU.dt=MU.track==="intro"?.21:.34;(MU.track==="intro"?stepIntro:stepPlay)(MU.next);MU.next+=MU.dt;MU.step++}}catch(e){}}
 function startSched(){try{clearInterval(MU.t);var a=getAC();MU.next=Math.max(MU.next,a.currentTime+.05);MU.t=setInterval(sched,90)}catch(e){}}
 function setTrack(k){MU.track=k;MU.step=0;try{MU.next=getAC().currentTime+.1}catch(e){}}
 function music(on){mus.on=on;clearInterval(MU.t);MU.t=0;document.getElementById("mbtn").textContent=on?"🎵":"🔕";if(on)startSched()}
@@ -907,8 +964,8 @@ var QS=[{t:"Chegada ao Brasil",s:["tito","pao"]},{t:"Montanhas do Peru",s:["lola
 var CHR={pedro:{sp:150},quaqua:{sp:150,swim:1},elius:{sp:150,sniff:1},marcus:{sp:215}};
 function owBuild(){
  var r=mul(4242),ob=[],dc=[],it=[],em={},ents=[];
- NP.forEach(function(n){em[n[0]]={id:n[0],x:n[1],y:n[2],e:n[3],nm:n[4],iso:n[5],q:n[6],k:"n"};ents.push(n)});
- LM.forEach(function(n){em[n[0]]={id:n[0],x:n[1],y:n[2],e:n[3],nm:n[4],iso:n[5],k:"l"};ents.push(n)});
+ NP.forEach(function(n){em[n[0]]={id:n[0],x:n[1],y:n[2],e:n[3],nm:n[4],iso:n[5],q:n[6],cq:n[7],info:n[8],k:"n"};ents.push(n)});
+ LM.forEach(function(n){em[n[0]]={id:n[0],x:n[1],y:n[2],e:n[3],nm:n[4],iso:n[5],info:n[6],k:"l"};ents.push(n)});
  function free(x,y,d){return ents.every(function(e){return Math.hypot(e[1]-x,e[2]-y)>d})&&Math.hypot(1200-x,860-y)>110}
  var lakes=[[420,1000,70],[1500,380,60],[1300,1500,65],[2100,900,70],[500,450,60],[2000,500,55]];
  lakes.forEach(function(l){ob.push({x:l[0],y:l[1],r:l[2],lake:1})});
@@ -943,20 +1000,20 @@ function owAdv(id){
  }else{save();talk("Muito bem! "+objText())}
 }
 function npcTalk(e){
- var cur=objective()===e.id,d=e.iso?DM[e.iso]:null;
+ var cur=objective()===e.id,d=e.iso?DM[e.iso]:["","esta aventura","","",e.info||"Feliz Natal!"];
  if(e.q==="final"){
   if(!cur){var a=pop('<div class="fl2" style="font-size:4rem">'+e.e+'</div><h2>'+e.nm+'</h2><div class="r"><b>🗺️</b><span>Ahoy! Cumpra as missões do mapa e volte aqui!</span></div><div class="acts"><button class="x">👍</button></div>');talk("Cumpra as missões do mapa e volte aqui!");a.querySelector(".x").onclick=function(){a.remove()};return}
   var L=shuffle(D).slice(0,3);
   return owAsk(e.e,e.nm,[mkQ(L[0][0],"cap"),mkQ(L[1][0],"cont"),mkQ(L[2][0],"cap")],0,function(){st.wm.stars+=15;var t=pop('<div class="fl2">💎</div><h2>Tesouro encontrado!</h2><div class="r"><b>🏴‍☠️</b><span>Você e sua turma são os maiores exploradores do mundo!</span></div><div class="acts"><button class="x" style="background:var(--mint)">🎉</button></div>');conf(t);t.querySelector(".x").onclick=function(){t.remove()};owAdv(e.id)},"Ahoy! Responda 3 perguntas e o tesouro é seu!");
  }
  if(!cur){var el=pop('<div class="fl2" style="font-size:4rem">'+e.e+'</div><h2>'+e.nm+'</h2><div class="r"><b>'+F(d[0])+'</b><span>Bem-vindo a '+d[1]+'! '+d[4]+'</span></div><div class="acts"><button class="x" aria-label="Ok">👍</button></div>');talk("Bem-vindo a "+d[1]+"! "+d[4]);el.querySelector(".x").onclick=function(){el.remove()};return}
- owAsk(e.e,e.nm,[mkQ(e.iso,e.q)],0,function(){win(e.iso,"world");owAdv(e.id)},"Oi, explorador! Eu sou "+e.nm+". Me ajude com esta pergunta!");
+ owAsk(e.e,e.nm,[e.cq?[e.cq[0],shuffle(e.cq[1]),e.cq[2],e.cq[3]]:mkQ(e.iso,e.q)],0,function(){if(e.iso)win(e.iso,"world");owAdv(e.id)},"Oi, explorador! Eu sou "+e.nm+". Me ajude com esta pergunta!");
 }
 function lmVisit(e){
- var d=DM[e.iso];st.wm.lm[e.id]=1;win(e.iso,"world");
- var el=pop('<div class="fl2" style="font-size:4rem">'+(e.e==="pyr"?"🔺":e.e)+'</div><h2>'+e.nm+'</h2><div class="r"><b>'+F(d[0])+'</b><span>'+d[1]+' · '+d[3]+'</span></div><div class="r"><b>⭐</b><span>'+d[4]+'</span></div><div class="acts"><button class="s" aria-label="Ouvir">🔊</button><button class="x" style="background:var(--mint)" aria-label="Continuar">▶️</button></div>');
- talk(e.nm+"! "+d[4]);hop();
- el.querySelector(".s").onclick=function(){speak(e.nm+". "+d[4])};
+ var d=e.iso?DM[e.iso]:["","","","",e.info];st.wm.lm[e.id]=1;if(e.iso)win(e.iso,"world");
+ var el=pop('<div class="fl2" style="font-size:4rem">'+(e.e==="pyr"?"🔺":e.e)+'</div><h2>'+e.nm+'</h2><div class="r"><b>'+F(d[0])+'</b><span>'+d[1]+' · '+d[3]+'</span></div><div class="r"><b>⭐</b><span>'+(e.info||d[4])+'</span></div><div class="acts"><button class="s" aria-label="Ouvir">🔊</button><button class="x" style="background:var(--mint)" aria-label="Continuar">▶️</button></div>');
+ talk(e.nm+"! "+(e.info||d[4]));hop();
+ el.querySelector(".s").onclick=function(){speak(e.nm+". "+(e.info||d[4]))};
  el.querySelector(".x").onclick=function(){el.remove();owAdv(e.id)};save();
 }
 function owPick(){
@@ -990,7 +1047,7 @@ function owStart(){
   P.x=cl(P.x,12,WW-12);P.y=cl(P.y,24,WH-8);
   if(mv){OW.tr.push({x:P.x,y:P.y});if(OW.tr.length>300)OW.tr.shift()}
   OW.cx=cl(P.x-W/2,0,Math.max(0,WW-W));OW.cy=cl(P.y-170,0,WH-300);
-  OW.it.forEach(function(i){if(st.wm.it[i.id])return;var r=i.k==="q"?28:22;if(Math.hypot(P.x-i.x,P.y-i.y)<r){
+  OW.it.forEach(function(i){if(st.wm.it[i.id])return;var r=i.k==="q"?28:(c.mag?64:22);if(Math.hypot(P.x-i.x,P.y-i.y)<r){
    if(i.k==="s"){st.wm.it[i.id]=1;st.wm.stars++;sfx("star");save();checkMissions()}
    else if(i.k==="b"){st.wm.it[i.id]=1;st.wm.bones++;st.stats.bones=(st.stats.bones||0)+1;sfx("star");save();checkMissions()}
    else if(!OW.near[i.id]){OW.near[i.id]=1;var iso=D[Math.floor(Math.random()*D.length)][0];owAsk("❓","Caixa surpresa",[mkQ(iso,Math.random()<.5?"cap":"cont")],0,function(){st.wm.it[i.id]=1;st.wm.stars+=3;st.wm.boxes++;save();checkMissions();talk("Acertou! Mais 3 estrelas!")},"Uma caixa surpresa!")}}
@@ -998,10 +1055,11 @@ function owStart(){
   Object.keys(OW.em).forEach(function(id){var e=OW.em[id],d=Math.hypot(P.x-e.x,P.y-e.y);if(d<(e.k==="l"?46:40)){if(!OW.near[id]){OW.near[id]=1;interact(e)}}else if(d>95)OW.near[id]=0});
  }
  function dspr(ch,x,y,moving,f){
-  var im,w,h;
-  if(ch==="pedro"){im=moving&&Math.floor(OW.t*9)%2?sp.b:sp.a;w=34;h=51}else if(ch==="quaqua"){im=sp.d;w=38;h=38}else{im=ch==="elius"?sp.e:sp.m;w=44;h=44}
+  var im,w,h,em;
+  if(ch==="pedro"){im=moving&&Math.floor(OW.t*9)%2?sp.b:sp.a;w=34;h=51}else if(ch==="quaqua"){im=sp.d;w=38;h=38}else if(ch==="luna"||ch==="bolt"){em=ch==="luna"?"🐱":"🦊";w=36;h=36}else{im=ch==="elius"?sp.e:sp.m;w=44;h=44}
   ctx.fillStyle="rgba(0,0,0,.18)";ctx.beginPath();ctx.ellipse(x,y,w*.4,5,0,0,6.3);ctx.fill();
   var bob=moving?Math.abs(Math.sin(OW.t*12))*-3:0;
+  if(em){ctx.save();ctx.translate(x,y+bob);if(f<0)ctx.scale(-1,1);ctx.font="34px sans-serif";ctx.textAlign="center";ctx.textBaseline="bottom";ctx.fillText(em,0,2);ctx.restore();return}
   if(!(im&&im.complete&&im.naturalWidth))return;
   ctx.save();ctx.translate(x,y+bob);if(f<0)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h+2,w,h);ctx.restore();
  }
@@ -1053,7 +1111,139 @@ function owStart(){
 [3,9].forEach(function(n){MS.push({id:"wb"+n,i:"🦴",t:"Ache "+n+" ossinhos escondidos no mundo",n:n,f:function(){return st.wm.bones}})});
 [5,10].forEach(function(n){MS.push({id:"wl"+n,i:"📸",t:"Descubra "+n+" lugares famosos",n:n,f:function(){return Object.keys(st.wm.lm).length}})});
 MS.push({id:"wq",i:"❓",t:"Abra 5 caixas surpresa",n:5,f:function(){return st.wm.boxes}});
-st.wm=Object.assign({m:0,s:0,chr:"pedro",it:{},lm:{},stars:0,bones:0,boxes:0},st.wm);
+st.wm=Object.assign({m:0,s:0,chr:"pedro",it:{},lm:{},stars:0,bones:0,boxes:0,n:0,ns:0},st.wm);
+MS.forEach(function(m){if(m.f()>=m.n)st.md[m.id]=1});
+
+function xmas(h,k){var H={p:'<path d="M27 19 Q50 -16 75 15 Q51 6 27 19Z" fill="#d62828"/><circle cx="76" cy="14" r="5.5" fill="#fff"/><rect x="25" y="15" width="52" height="8" rx="4" fill="#fff"/>',g:'<path d="M33 25 Q50 -2 67 25Z" fill="#d62828"/><circle cx="50" cy="3" r="5" fill="#fff"/><rect x="31" y="22" width="38" height="7" rx="3.5" fill="#fff"/>',d:'<path d="M20 12 Q30 -2 40 12Z" fill="#d62828"/><circle cx="30" cy="1" r="3" fill="#fff"/><rect x="18" y="10" width="24" height="5" rx="2.5" fill="#fff"/>'}[k];return h.replace(/<\/svg>\s*$/,H+'</svg>')}
+function seq(l){var o={},p=0;l.forEach(function(a){o[p]=a;p+=a[1]});return{o:o,n:p}}
+var JB=seq([[4,2],[4,2],[4,4],[4,2],[4,2],[4,4],[4,2],[7,2],[0,3],[2,1],[4,8],[5,2],[5,2],[5,3],[5,1],[5,2],[4,2],[4,2],[4,1],[4,1],[4,2],[2,2],[2,2],[4,2],[2,4],[7,4]]);
+var WWM=seq([[-5,2],[0,2],[0,1],[2,1],[0,1],[-1,1],[-3,2],[-3,2],[-3,2],[2,2],[2,1],[4,1],[2,1],[0,1],[-1,2],[-5,2],[-5,2],[4,2],[4,1],[5,1],[4,1],[2,1],[0,2],[-3,2],[-5,1],[-5,1],[-3,2],[2,2],[-1,2],[0,6]]);
+var JBC=[[0,0],[0,0],[0,0],[0,0],[5,0],[0,0],[0,0],[7,0]],WWC=[[0,0],[9,1],[5,0],[7,0],[0,0],[5,0],[7,0],[0,0]];
+function stepIntro(t){var i=MU.step%64,dt=MU.dt,n=JB.o[i];if(n)mark(hz(n[0]+12),t,dt*n[1]*.9,.06);if(i%8===0){var c=JBC[i/8];pad(c[0],c[1],t,dt*8);tone(hz(c[0]-12),t,dt*3,.08,"sine",.02)}if(i%8===4)tone(hz(JBC[(i/8)|0][0]-5),t,dt*3,.05,"sine",.02);if(i%2===0)tone(5200,t,.05,.008,"sine",.005)}
+function stepPlay(t){var i=MU.step%114,dt=MU.dt,n,c;
+ if(i<50){n=WWM.o[i];if(n)mark(hz(n[0]+12),t,dt*n[1]*.95,.05);var j=i-2;if(j>=0&&j%6===0){c=WWC[j/6];pad(c[0],c[1],t,dt*6);tone(hz(c[0]-12),t,dt*3,.06,"sine",.03)}}
+ else{var k=i-50;n=JB.o[k];if(n)mark(hz(n[0]+12),t,dt*n[1]*.9,.05);if(k%8===0){c=JBC[k/8];pad(c[0],c[1],t,dt*8);tone(hz(c[0]-12),t,dt*3,.06,"sine",.03)}}}
+// fases
+Array.prototype.push.apply(LVI,["FI","JO","NO","CO","CL","CU","ES","DE","GR","MA","NG","AO","KR","TH","ID"]);
+Object.assign(CT2,{
+FI:{sky:["#0b1d4a","#8fb8e8"],gr:"#f4fbff",dc:["🎄","⛄","🎁"],big:"🎅",ob:["⛄","🧊"]},
+JO:{sky:["#12204a","#7a64b0"],gr:"#c9a45a",dc:["🐑","🐪","🌴"],big:"🌟",ob:["🪨","🌵"]},
+NO:{sky:["#14305f","#bcd7f2"],gr:"#eef6fb",dc:["🌲","🦌","⛷️"],big:"🏔️",ob:["🪨","🧊"]},
+CO:{sky:["#7fd0ff","#fff2b0"],gr:"#4cae5a",dc:["☕","🌺","🦜"],big:"🏔️",ob:["🪨","🌵"]},
+CL:{sky:["#8ecbff","#f4f4f4"],gr:"#b7a07a",dc:["🏔️","🌵","🍇"],big:"🏔️",ob:["🪨","🌵"]},
+CU:{sky:["#6fe0ee","#fff1c8"],gr:"#e8cf8a",dc:["🌴","🚗","🎺"],big:"🏝️",ob:["🦀","🪨"]},
+ES:{sky:["#ffd08a","#fff3d6"],gr:"#c9a85a",dc:["💃","🍊","🌻"],big:"🏰",ob:["🪨","🌵"]},
+DE:{sky:["#a9c4e8","#eef2f7"],gr:"#6fae5a",dc:["🏰","🌲","🥨"],big:"🏰",ob:["🧱","🐌"]},
+GR:{sky:["#7fd0ff","#ffffff"],gr:"#e9e2cf",dc:["🏛️","🫒","⛵"],big:"🏛️",ob:["🪨","🦀"]},
+MA:{sky:["#ffc27a","#ffeac0"],gr:"#d9a45a",dc:["🐪","🌴","🏜️"],big:"🕌",ob:["🪨","🦂"]},
+NG:{sky:["#ffd27a","#fff0c0"],gr:"#7bbf4e",dc:["🌴","🥁","🌿"],big:"🌳",ob:["🪵","🐍"]},
+AO:{sky:["#ffb77a","#ffe6a8"],gr:"#cfa656",dc:["🌳","🦓","🌅"],big:"🌅",ob:["🪨","🐍"]},
+KR:{sky:["#ffd6e8","#f6f9ff"],gr:"#8fbf6a",dc:["🌸","🏯","🍜"],big:"🏯",ob:["🏮","🪨"]},
+TH:{sky:["#ffd1a6","#fff0d8"],gr:"#7fb85a",dc:["🐘","⛩️","🌴"],big:"🐘",ob:["🪨","🐍"]},
+ID:{sky:["#7fe0d4","#fff4cc"],gr:"#4cae5a",dc:["🌋","🌴","🦎"],big:"🌋",ob:["🦎","🪨"]}});
+var NI2={FI:"🎅",JO:"🌟",NO:"⛄"},WLD=[["S",0],["N",3],["E",6],["A",9],["Z",12],["O",15],["X",18],["N2",21],["E2",24],["A2",27],["Z2",30]],WTX={X:"🎄 Natal",N2:"🌎 Mais Américas",E2:"🏰 Mais Europa",A2:"🦁 Mais África",Z2:"🐼 Mais Ásia"};
+function unl(i){return i===0||(i>=18&&i<21)||!!st.lv[i-1]}
+function adv(){
+ var h='<div class="bar"><button class="link" id="back">🏠</button><span>🧩 '+wdone()+'/6 peças do mapa</span></div><h1 class="ht">Aventura</h1>';
+ WLD.forEach(function(w,wi){var k=w[0],base=w[1],nm=WTX[k]||(ci[k]+" "+C[k]),col=k==="X"?"#d62828":(TH[k]?TH[k].gr:"#3aa0ff"),pc=0;
+  h+='<div class="wd" style="border-color:'+col+'"><div class="wh"><span>'+nm+'</span><span id="pc'+wi+'"></span></div><div class="nodes">';
+  for(var j=0;j<3;j++){var i=base+j,lock=!unl(i),n=st.lv[i]||0;if(n)pc++;h+='<button class="nd'+(lock?" lock":"")+'" data-i="'+i+'"'+(lock?" disabled":"")+'><span>'+(NI2[LVI[i]]&&k==="X"?NI2[LVI[i]]:F(LVI[i]))+'</span><small>'+(n?"⭐".repeat(n):lock?"🔒":"▶")+'</small></button>'}
+  h+='</div></div>'});
+ app.innerHTML=h;document.getElementById("back").onclick=home;
+ app.querySelectorAll(".nd").forEach(function(b){b.onclick=function(){intro(+b.dataset.i)}});
+ talk(wdone()?"Já temos "+wdone()+" peças do mapa do tesouro! Que tal as fases de Natal?":"O mapa do tesouro se rasgou em 6 pedaços! Vamos achá-los, eu e o Quaquá?");
+}
+// Natal na Escola
+LS.push({i:"🌟",t:"Belém e o Natal",s:[["🌟","Há muito tempo, na cidade de Belém, nasceu Jesus. É isso que os cristãos celebram no Natal."],["🌍","Belém fica no Oriente Médio, uma região entre a Ásia e a África."],["🐑","Os pastores cuidavam das ovelhas e viram uma estrela muito brilhante no céu."],["🐪","Os Reis Magos viajaram de longe, seguindo a estrela, para visitar o menino Jesus."],["🎁","Por isso, no Natal, a gente enfeita a casa com estrela e troca presentes."]],q:[["Onde nasceu Jesus, segundo a Bíblia?",["Belém","Paris","Tóquio"],0],["Em que região do mundo fica Belém?",["Oriente Médio","Oceania"],0]]});
+LS.push({i:"🎅",t:"Finlândia, a terra do Papai Noel",s:[["🇫🇮","A Finlândia é um país do norte da Europa. A capital é Helsinque."],["❄️","Lá faz muito frio e neva bastante no inverno."],["🎅","Dizem que o Papai Noel mora na Lapônia, perto da cidade de Rovaniemi."],["🦌","As renas ajudam o Papai Noel a puxar o trenó."],["🌌","Lá também se vê a aurora boreal, luzes coloridas no céu."]],q:[["Em que país dizem que o Papai Noel mora?",["Finlândia","Egito","Brasil"],0],["Qual animal puxa o trenó do Papai Noel?",["Rena","Camelo"],0]]});
+// Natal no Mundo Aberto
+var NQ=[{t:"A Estrela de Belém",s:["davi","belem","reis"]},{t:"A terra do Papai Noel",s:["renas","vila","noel"]}];
+NP.push(["davi",1680,420,"🐑","Davi, o pastor","","xm",["Em que região do mundo fica a cidade de Belém?",["Oriente Médio","Oceania","América do Sul"],"Oriente Médio","Dica: é uma região entre a Ásia e a África."],"Em Belém, no Oriente Médio, pastores viram uma estrela brilhante no céu."]);
+NP.push(["reis",1660,560,"🐪","Baltazar, o Rei Mago","","xm",["O que os Reis Magos seguiram até Belém?",["Uma estrela","Um rio","Um avião"],"Uma estrela","Dica: ela brilhava no céu à noite."],"Os Reis Magos viajaram de longe seguindo uma estrela."]);
+NP.push(["renas",1400,260,"🦌","Rudolfo, a rena","","xm",["Qual animal ajuda o Papai Noel a puxar o trenó?",["Rena","Camelo","Zebra"],"Rena","Dica: ela vive em lugares frios e tem chifres."],"As renas vivem no norte da Europa, onde faz muito frio."]);
+NP.push(["noel",1470,170,"🎅","Papai Noel","","xm",["Em que país dizem que o Papai Noel mora?",["Finlândia","Egito","Brasil"],"Finlândia","Dica: é um país frio do norte da Europa. A capital é Helsinque."],"Ho ho ho! Minha casa fica na Lapônia, na Finlândia!"]);
+LM.push(["belem",1730,650,"🌟","Estrela de Belém","","Belém fica no Oriente Médio. Segundo a Bíblia, foi lá que Jesus nasceu. Os cristãos celebram isso no Natal!"]);
+LM.push(["vila",1540,90,"🏡","Vila do Papai Noel","FI","Na Finlândia, perto de Rovaniemi, dizem que fica a casa do Papai Noel. Lá neva muito e dá para ver a aurora boreal!"]);
+function objective(){var X=NQ[st.wm.n],m=X||QS[st.wm.m];return m?m.s[X?st.wm.ns:st.wm.s]:null}
+function objText(){var o=objective();if(!o)return "🏆 Você completou tudo! Explore à vontade.";var X=NQ[st.wm.n];return (X?"🎄 Missão de Natal · "+X.t:"Missão "+(st.wm.m+1)+" · "+QS[st.wm.m].t)+": "+stepText(o)}
+function owAdv(id){
+ var X=NQ[st.wm.n],m=X||QS[st.wm.m];if(!m)return;
+ var k=X?st.wm.ns:st.wm.s;if(m.s[k]!==id)return;k++;
+ if(X)st.wm.ns=k;else st.wm.s=k;
+ if(k>=m.s.length){if(X){st.wm.n++;st.wm.ns=0}else{st.wm.m++;st.wm.s=0}st.wm.stars+=5;save();
+  var el=pop('<div class="fl2">'+(X?"🎄":"🎉")+'</div><h2>Missão cumprida!</h2><div class="r"><b>🌎</b><span>'+m.t+'</span></div><div class="r"><b>⭐</b><span>+5 estrelas!</span></div><div class="acts"><button class="x" style="background:var(--mint)" aria-label="Continuar">▶️</button></div>');
+  conf(el);hop();beep(true);talk("Missão cumprida! "+objText());el.querySelector(".x").onclick=function(){el.remove()};checkMissions();
+ }else{save();talk("Muito bem! "+objText())}
+}
+// coloração
+Object.assign(CF,{RU:{t:"h",c:"WBR"},LT:{t:"h",c:"YGR"},EE:{t:"h",c:"BKW"},BG:{t:"h",c:"WGR"},LU:{t:"h",c:"RWL"},HR:{t:"h",c:"RWB"},RS:{t:"h",c:"RBW"},SK:{t:"h",c:"WBR"},PY:{t:"h",c:"RWB"},ET:{t:"h",c:"GYR"},GH:{t:"h",c:"RYG"},GA:{t:"h",c:"GYB"},TH:{t:"h",c:"RWBWR",w:[1,1,2,1,1]},HN:{t:"h",c:"BWB"},SV:{t:"h",c:"BWB"},NI:{t:"h",c:"BWB"},BB:{t:"v",c:"BYB"},ML:{t:"v",c:"GYR"},EC:{t:"h",c:"YBR",w:[2,1,1]},CU:{t:"h",c:"BWBWB",x:[["t","R"]]},CZ:{t:"h",c:"WR",x:[["t","B"]]},CL:{t:"h",c:"WR",x:[["r",0,0,10,10,"B"]]},IS:{b:"B",x:[["+",[7,0,5,20],[0,7,30,6],"W"],["+",[8,0,3,20],[0,8,30,4],"R"]]},NO:{b:"R",x:[["+",[6,0,6,20],[0,7,30,6],"W"],["+",[7.5,0,3,20],[0,8.5,30,3],"B"]]}});
+// missões novas
+[1,2].forEach(function(n){MS.push({id:"xm"+n,i:n===1?"🌟":"🎅",t:n===1?"Missão de Natal: a Estrela de Belém":"Missão de Natal: a terra do Papai Noel",n:1,f:function(){return (st.wm.n||0)>=n?1:0}})});
+MS.push({id:"xl",i:"🎄",t:"Termine as 3 fases de Natal",n:3,f:function(){return [18,19,20].filter(function(i){return st.lv[i]}).length}});
+MS.push({id:"xs",i:"📖",t:"Aprenda sobre o Natal na Escola",n:2,f:function(){return (st.les[6]?1:0)+(st.les[7]?1:0)}});
+[27,33].forEach(function(n){MS.push({id:"lv"+n,i:"🏃",t:"Termine "+n+" fases da Aventura",n:n,f:function(){return Object.keys(st.lv).length}})});
+MS.forEach(function(m){if(m.f()>=m.n)st.md[m.id]=1});
+
+function owGo(){if(!OW)owBuild();var o=objective();if(o){var e=OW.em[o];OW.P.x=cl(e.x-110,20,WW-20);OW.P.y=cl(e.y+70,30,WH-20);OW.tr=[];OW.near={}}ow()}
+function natal(){
+ var it=[["🌟","Belém e o Natal","Aprenda onde Jesus nasceu",function(){lesson(6,0)}],["🎅","Finlândia, terra do Papai Noel","Conheça a casa do Papai Noel",function(){lesson(7,0)}],["🧭","Missões de Natal","Pedro e a turma no Mundo Aberto",owGo],["🏃","Fases de Natal","Corra com o Pedro pela neve",function(){adv()}]];
+ var h='<div class="bar"><button class="link" id="back">🏠</button><span>🎄 Natal</span></div><h1 class="ht">🎄 Natal com o Pedro 🎅</h1><p style="text-align:center;font-weight:600;margin:0 0 6px">Toque numa aventura de Natal!</p>';
+ it.forEach(function(x,i){h+='<button class="ms" data-i="'+i+'"><b>'+x[0]+'</b><div><div class="mt">'+x[1]+'</div><small>'+x[2]+'</small></div><em>▶️</em></button>'});
+ app.innerHTML=h;document.getElementById("back").onclick=home;
+ app.querySelectorAll("button.ms").forEach(function(b){b.onclick=function(){it[+b.dataset.i][3]()}});
+ talk("Feliz Natal! Escolha uma aventura de Natal.");hop();
+}
+
+var BOSSE=["🐊","🐻","🐉","🦏","🐲","🦀","⛄","🐻","🐉","🦏","🐲"];
+Object.assign(CHR,{luna:{sp:155,mag:1},bolt:{sp:255}});
+st.shop=Object.assign({own:{},eq:{hat:"",gl:"",cape:"",col:""},spent:0},st.shop);
+var PEDRO0=document.getElementById("pedro").innerHTML;
+var ACC={hat:{cap:'<path d="M27 26 Q50 -4 73 26Z" fill="#e63946"/><rect x="22" y="24" width="32" height="6" rx="3" fill="#b3202c"/>',santa:'<path d="M27 19 Q50 -16 75 15 Q51 6 27 19Z" fill="#d62828"/><circle cx="76" cy="14" r="5.5" fill="#fff"/><rect x="25" y="15" width="52" height="8" rx="4" fill="#fff"/>',explorer:'<ellipse cx="50" cy="22" rx="32" ry="7" fill="#c49a5a"/><path d="M32 22 Q50 -8 68 22Z" fill="#d9b06c"/><rect x="32" y="16" width="36" height="5" fill="#7a5230"/>',top:'<rect x="34" y="-6" width="32" height="28" fill="#222"/><rect x="26" y="20" width="48" height="6" rx="3" fill="#222"/><rect x="34" y="14" width="32" height="5" fill="#d62828"/>',crown:'<path d="M30 22 L34 6 L42 16 L50 4 L58 16 L66 6 L70 22Z" fill="#ffc93c" stroke="#b8860b" stroke-width="1.5"/>'},
+ gl:{sun:'<g fill="#16384a" opacity=".9"><circle cx="42" cy="40" r="7"/><circle cx="58" cy="40" r="7"/><rect x="48" y="38" width="4" height="3"/></g>'},
+ cape:{hero:'<path d="M30 60 Q12 100 20 130 L50 106 L80 130 Q88 100 70 60Z" fill="#c1121f"/>'}};
+function dress(){var el=document.getElementById("pedro"),e=st.shop.eq,h=PEDRO0;
+ if(e.col)h=h.split("#3aa0ff").join(e.col);
+ if(e.cape)h=h.replace('<g class="body">','<g class="body">'+ACC.cape[e.cape]);
+ var fr=(e.gl?ACC.gl[e.gl]:"")+(e.hat?ACC.hat[e.hat]:"");
+ if(fr)h=h.replace(/<\/g>\s*$/,fr+'</g>');
+ try{el.innerHTML=h}catch(x){}SPR=null}
+dress();
+var SHOP=[["hat","santa","🎅","Gorro de Natal",15],["hat","cap","🧢","Boné vermelho",20],["hat","explorer","🤠","Chapéu de explorador",30],["hat","top","🎩","Cartola",40],["hat","crown","👑","Coroa de rei",60],["gl","sun","🕶️","Óculos escuros",25],["cape","hero","🦸","Capa de herói",50],["col","#3aa0ff","🔵","Camisa azul",0],["col","#ff6b57","🔴","Camisa vermelha",10],["col","#5fcfae","🟢","Camisa verde",10],["col","#b388ff","🟣","Camisa roxa",10],["col","#ffc93c","🟡","Camisa amarela",10],["fr","luna","🐱","Luna, a gatinha (amiga)",50],["fr","bolt","🦊","Bolt, a raposa (amigo)",50]];
+function gold(){return (st.stats.coins||0)+(st.wm.stars||0)*2+(st.stats.bones||0)*3-(st.shop.spent||0)}
+function loja(){
+ var h='<div class="bar"><button class="link" id="back">🏠</button><span>🪙 '+gold()+'</span></div><h1 class="ht">Loja do Pedro</h1><p style="text-align:center;font-weight:600;margin:0">Junte moedas, estrelas e ossinhos nos jogos!</p>';
+ SHOP.forEach(function(x,i){var own=st.shop.own[x[1]],on=x[0]!=="fr"&&st.shop.eq[x[0]]===x[1];
+  h+='<button class="ms'+(on?" ok":"")+'" data-i="'+i+'"><b>'+x[2]+'</b><div><div class="mt">'+x[3]+'</div></div><span>'+(own?(x[0]==="fr"?"✅ Seu":on?"✅ Usando":"Usar"):"🪙 "+x[4])+'</span></button>'});
+ app.innerHTML=h;document.getElementById("back").onclick=home;
+ app.querySelectorAll("button.ms").forEach(function(b){b.onclick=function(){
+  var x=SHOP[+b.dataset.i],had=!!st.shop.own[x[1]];
+  if(!had){if(gold()<x[4]){beep(false);talk("Faltam "+(x[4]-gold())+" moedas! Jogue mais para juntar.");return}st.shop.spent+=x[4];st.shop.own[x[1]]=1;beep(true);talk("Você comprou: "+x[3]+"!")}
+  if(x[0]!=="fr")st.shop.eq[x[0]]=(had&&st.shop.eq[x[0]]===x[1])?"":x[1];
+  else if(had)talk(x[3]+" já é seu amigo! Escolha-o no Mundo Aberto.");
+  save();dress();loja();hop();checkMissions()}});
+ talk("Bem-vindo à loja! Você tem "+gold()+" moedas.");
+}
+function owPick(){
+ var cs=[["pedro","Pedro",document.getElementById("pedro").outerHTML.replace(' id="pedro"',''),"Explorador esperto!"],["quaqua","Quaquá",document.getElementById("dk").outerHTML.replace(' id="dk"',''),"Nada e voa sobre os lagos!"],["elius","Elius",dogSVG("e"),"Fareja ossinhos escondidos!"],["marcus","Marcus",dogSVG("m"),"É o mais veloz!"]];
+ if(st.shop.own.luna)cs.push(["luna","Luna",'<span style="font-size:3.6rem;line-height:100px">🐱</span>',"Atrai estrelas e ossinhos!"]);
+ if(st.shop.own.bolt)cs.push(["bolt","Bolt",'<span style="font-size:3.6rem;line-height:100px">🦊</span>',"Super veloz!"]);
+ var h='<div class="bar"><button class="link" id="back">🏠</button><span>🌎 Mundo Aberto</span></div><h1 class="ht">Escolha seu personagem</h1><div class="pks">';
+ cs.forEach(function(c){h+='<button class="pkb'+(st.wm.chr===c[0]?" on":"")+'" data-k="'+c[0]+'">'+c[2]+'<b>'+c[1]+'</b><small>'+c[3]+'</small></button>'});
+ app.innerHTML=h+'</div>';document.getElementById("back").onclick=home;
+ app.querySelectorAll(".pkb").forEach(function(b){b.onclick=function(){st.wm.chr=b.dataset.k;st.wm.picked=1;save();beep(true);owStart()}});
+ talk("Quem vai explorar o mundo? Escolha seu personagem!");
+}
+// Natal: entrega de presentes
+NP.push(["elfo",1300,150,"🧝","Elfo Pipo","","xm",["Quantos continentes o Papai Noel visita? Todos! Quantos continentes existem no mundo?",["6","3","10"],"6","Dica: América, Europa, África, Ásia, Oceania e Antártida."],"Pipo, o ajudante do Papai Noel, precisa de ajuda para entregar presentes!"]);
+NP.push(["e1",150,1250,"🧒","Lia, do Chile","CL","cap"]);
+NP.push(["e2",150,140,"👧","Noah, do Canadá","CA","cap"]);
+NP.push(["e3",900,1450,"👦","Amani, da África do Sul","ZA","cap"]);
+NP.push(["e4",2300,150,"🧒","Min-jun, da Coreia do Sul","KR","cap"]);
+NP.push(["e5",2300,1000,"👧","Aroha, da Nova Zelândia","NZ","cap"]);
+NQ.push({t:"Entrega de presentes",s:["elfo","e1","e2","e3","e4","e5"]});
+MS.push({id:"xm3",i:"🎁",t:"Missão de Natal: entregue todos os presentes",n:1,f:function(){return (st.wm.n||0)>=3?1:0}});
+[1,5,11].forEach(function(n){MS.push({id:"bo"+n,i:"👹",t:"Derrote "+n+(n>1?" chefões":" chefão")+" nas fases",n:n,f:function(){return st.stats.boss||0}})});
+[3,6].forEach(function(n){MS.push({id:"sh"+n,i:"🛍️",t:"Compre "+n+" itens na loja do Pedro",n:n,f:function(){return Object.keys(st.shop.own).length}})});
 MS.forEach(function(m){if(m.f()>=m.n)st.md[m.id]=1});
 
 home();
